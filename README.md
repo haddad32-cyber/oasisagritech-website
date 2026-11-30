@@ -1,7 +1,8 @@
 # Oasis animal monitoring
 
-- [Fish monitoring and field protocol](fish-monitoring/README.md)
-- [Chicken sounds monitoring and field protocol](chicken-sounds-monitoring/README.md)
-- [Research page source](animal-monitoring/index.html) and [editable layout](animal-monitoring/style.css)
+Shared website section for independent research projects.
 
-Open the HTML file locally to preview the proposed Animal Monitoring section. Both analysis projects are prototypes tested with synthetic inputs. Field validation and site deployment are pending.
+- [Fish monitoring](https://github.com/haddad32-cyber/oasis-fish-monitoring)
+- [Chicken sounds monitoring](https://github.com/haddad32-cyber/oasis-chicken-sounds-monitoring)
+
+Add future species as independent repositories and update the research page in animal-monitoring/index.html.
