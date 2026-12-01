@@ -20,7 +20,13 @@ tools/build_kits.py        rebuilds kit manifests and zips
 wrangler.jsonc             Cloudflare deploy settings
 ```
 
-Products: [PTADSP](https://oasisagritech.org/products/ptadsp/) (Precision Transboundary Animal Disease Surveillance Platform, software in [ptadsp-observation-tools](https://github.com/haddad32-cyber/ptadsp-observation-tools)), [fish activity monitor](https://oasisagritech.org/products/fish/) and [poultry sound monitor](https://oasisagritech.org/products/chicken/).
+Products and their source repositories:
+
+- [PTADSP](https://oasisagritech.org/products/ptadsp/), Precision Transboundary Animal Disease Surveillance Platform: [ptadsp-observation-tools](https://github.com/haddad32-cyber/ptadsp-observation-tools)
+- [Fish activity monitor](https://oasisagritech.org/products/fish/): [oasis-fish-monitoring](https://github.com/haddad32-cyber/oasis-fish-monitoring)
+- [Poultry sound monitor](https://oasisagritech.org/products/chicken/): [oasis-chicken-sounds-monitoring](https://github.com/haddad32-cyber/oasis-chicken-sounds-monitoring)
+- [PivotEye](https://oasisagritech.org/products/pivoteye/), pivot-mounted potato field scanner: [oasis-pivoteye](https://github.com/haddad32-cyber/oasis-pivoteye)
+- [Drumline](https://oasisagritech.org/products/drumline/), ant vibration listening and insect pest detection: [oasis-drumline](https://github.com/haddad32-cyber/oasis-drumline). Its page is served by a separate overlay Worker (`oasis-drumline`) and is not in `site/` yet.
 
 ## Work on it
 
