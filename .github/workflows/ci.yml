@@ -21,4 +21,5 @@ jobs:
         env:
           PYTHON: python
       - name: Kit software (no hardware needed)
-        run: python tools/run_kit_tests.py
+        # The PTADSP bench has a Tk GUI test, which needs a virtual display
+        run: xvfb-run -a python tools/run_kit_tests.py
