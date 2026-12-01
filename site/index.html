@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oasis Agritech · Open instruments for farms</title>
+<meta name="description" content="Oasis Agritech builds open sensing instruments for livestock, fish and poultry in Egypt. Every product ships with a working prototype, parts list, enclosure files, code and documentation.">
+<meta name="theme-color" content="#15122e">
+<meta property="og:title" content="Oasis Agritech">
+<meta property="og:description" content="Open sensing instruments for farms, each with a working prototype and a complete build kit.">
+<meta property="og:image" content="/products/ptadsp/node.png">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/hero.js"></script>
+<script type="module" src="/assets/js/home.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/img/mark.svg" alt="">Oasis Agritech</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#products">Products</a>
+    <a class="optional" href="#kits">What a kit includes</a>
+    <a href="https://github.com/haddad32-cyber">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <canvas class="field" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1>Farm instruments that <span class="heat-text">read the heat</span> of a herd.</h1>
+      <p class="lede">Oasis Agritech designs open sensing kits for livestock, fish and poultry in Egypt. Each one runs in your browser today and comes with everything needed to build it.</p>
+      <div class="actions">
+        <a class="btn btn-heat" href="#products">See the products</a>
+        <a class="btn" href="/products/ptadsp/#lab">Try the PTADSP lab</a>
+      </div>
+      <p class="hero-legend"><span class="ramp" aria-hidden="true"></span>Cold sand to warm sensor pulse, drawn in the colours of a thermal camera.</p>
+    </div>
+  </section>
+
+  <section class="section wrap" id="products" aria-labelledby="products-title">
+    <div class="section-head">
+      <h2 id="products-title">Products</h2>
+      <p><span id="product-count">Loading products</span>. Open one to try the working prototype, turn the device in 3D, and download its build kit.</p>
+    </div>
+    <div id="product-list"></div>
+    <noscript>
+      <ul>
+        <li><a href="/products/ptadsp/">PTADSP v13 · Livestock group surveillance</a></li>
+        <li><a href="/products/fish/">Fish activity monitor</a></li>
+        <li><a href="/products/chicken/">Poultry sound monitor</a></li>
+      </ul>
+    </noscript>
+  </section>
+
+  <section class="section wrap" id="kits" aria-labelledby="kits-title">
+    <div class="section-head">
+      <h2 id="kits-title">Every product ships as a kit.</h2>
+      <p>One download holds what a workshop needs to build, run and check the device. Nothing in it depends on an account or a paid service.</p>
+    </div>
+    <div class="kit-contents">
+      <div><h3>Parts list</h3><p>Part numbers, quantities, price ranges and suppliers, with a low-cost bench variant and a field variant.</p></div>
+      <div><h3>Enclosure files</h3><p>Parametric OpenSCAD models you can adjust and export to STL for a 3D printer.</p></div>
+      <div><h3>Wiring</h3><p>Pin-by-pin connection tables for the Raspberry Pi and each sensor.</p></div>
+      <div><h3>Device software</h3><p>Capture services, feature extractors and systemd units that start on boot.</p></div>
+      <div><h3>Tests</h3><p>Automated tests that run without hardware, so a change can be checked before it reaches a barn.</p></div>
+      <div><h3>Field protocol</h3><p>How to record, label and evaluate data so results hold up across farms.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>Oasis Agritech</strong><br>Engineering projects and field research, Egypt</span>
+    <span>Code under the MIT License. Prototypes are research tools and do not diagnose disease.</span>
+  </div>
+</footer>
+</body>
+</html>

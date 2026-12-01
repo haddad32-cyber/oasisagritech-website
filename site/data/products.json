@@ -1,0 +1,38 @@
+{
+  "_comment": "Product registry. Add one object per product; the homepage builds itself from this list. See ADDING-A-PRODUCT.md.",
+  "products": [
+    {
+      "id": "ptadsp",
+      "name": "PTADSP v13",
+      "subject": "Livestock group surveillance",
+      "stage": "Software bench · hardware kit ready",
+      "stageColor": "#f6a43a",
+      "summary": "A barn-mounted node pairs a thermal camera with a depth camera and flags a pen only when heat and behaviour change together for 45 unbroken minutes. A veterinarian reviews every advisory.",
+      "url": "/products/ptadsp/",
+      "visual": "thermal",
+      "facts": { "Field node": "$4,450–8,350", "Software test bench": "$220–275" }
+    },
+    {
+      "id": "fish",
+      "name": "Fish activity monitor",
+      "subject": "Aquaculture video",
+      "stage": "Prototype",
+      "stageColor": "#5fd4cf",
+      "summary": "A fixed camera beside the tank measures how much of the water column is moving before, during and after feeding, alongside water temperature.",
+      "url": "/products/fish/",
+      "visual": "fish",
+      "facts": { "Tank study kit": "$115–160", "Pond study kit": "$450–650" }
+    },
+    {
+      "id": "chicken",
+      "name": "Poultry sound monitor",
+      "subject": "Barn acoustics",
+      "stage": "Prototype",
+      "stageColor": "#e2457e",
+      "summary": "A sealed microphone node records the barn on a schedule to test whether pecking can be told apart from feeder motors and fans. Temperature and humidity are logged beside each clip.",
+      "url": "/products/chicken/",
+      "visual": "audio",
+      "facts": { "Barn study kit": "$190–255", "Software try-out": "$60–95" }
+    }
+  ]
+}

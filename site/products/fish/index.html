@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fish activity monitor · Oasis Agritech</title>
+<meta name="description" content="A fixed camera measures fish activity before, during and after feeding. Run the analyser in your browser and download the build kit.">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="./tank3d.js"></script>
+<script type="module" src="./analyzer.js"></script>
+<script type="module">
+  import { renderBom, renderFiles } from "/assets/js/kit.js";
+  renderBom("./kit/", document.getElementById("bom"), { variantSelect: document.getElementById("variant"), noteEl: document.getElementById("variant-note"),
+    notes: {"Tank study kit": "<strong>Suitable for the first study.</strong>The measurement only needs a fixed camera image, so this kit is the real research hardware for indoor tanks, not a reduced version.", "Pond study kit": "<strong>For outdoor ponds.</strong>Weatherproof housing and a wider lens. The dissolved-oxygen kit is optional but recommended, because low oxygen also changes how fish move."} });
+  renderFiles("./kit/", document.getElementById("files"));
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/img/mark.svg" alt="">Oasis Agritech</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#products">Products</a>
+    <a class="optional" href="/products/ptadsp/">PTADSP</a>
+    <a href="/products/fish/" aria-current="page">Fish</a>
+    <a class="optional" href="/products/chicken/">Poultry</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="p-hero">
+    <div>
+      <p class="stage" style="--dot:#5fd4cf">Prototype</p>
+      <h1>Fish activity monitor</h1>
+      <p class="lede">A camera fixed beside the tank records short clips on a schedule and measures how much of the water is moving, and how much of that is near the surface.</p>
+      <p class="muted">Built to answer one question first: can camera activity tell observed feeding apart from routine swimming in this tank?</p>
+      <div class="actions">
+        <a class="btn btn-heat" href="#lab">Run the analyser</a>
+        <button class="btn" id="feed3d" type="button">Feed the tank</button>
+      </div>
+    </div>
+    <div class="viewer" id="viewer" aria-label="Interactive 3D model of the tank, fish and camera node. Drag to rotate.">
+      <span class="hint">Drag to turn · tap the rings</span>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><a href="#lab">Analyser</a><a href="#build">Build kit</a><a href="#wiring">Wiring</a><a href="#software">Software</a><a href="#study">First study</a><a href="#limits">Limits</a></div>
+  </nav>
+
+  <section class="section wrap" id="lab" aria-labelledby="lab-title">
+    <div class="lab">
+      <div>
+        <h2 id="lab-title">Measure movement.</h2>
+        <p class="muted">This is the same measurement the Pi makes on every clip. A pixel counts as moving when its brightness changes by more than 15 steps between frames.</p>
+        <p class="muted">Use the simulated tank and start feeding: the upper-half share climbs as fish rise. Or point your camera at a tank, or open a recorded clip to get its feature row.</p>
+        <p class="muted small">Nothing leaves your browser.</p>
+      </div>
+      <div class="console">
+        <div class="controls">
+          <label class="field">Source
+            <select id="fish-source">
+              <option value="sim">Simulated tank</option>
+              <option value="camera">My camera</option>
+              <option value="file">Video file</option>
+            </select>
+          </label>
+          <label class="field" hidden>Clip<input type="file" id="fish-file" accept="video/*"></label>
+          <label class="field">Session group<input type="text" id="fish-group" value="tank1-day1" style="font:inherit;font-size:var(--step--1);color:var(--sand);background:var(--surface);border:1px solid var(--line-strong);border-radius:6px;padding:.55rem .7rem;width:10rem"></label>
+          <button class="btn" id="fish-feed" type="button">Start feeding</button>
+        </div>
+        <canvas id="fish-view" class="media-preview" style="aspect-ratio:16/9;height:auto"></canvas>
+        <dl class="readout">
+          <div><dt>Moving pixels</dt><dd id="f-moving">–</dd></div>
+          <div><dt>Upper-half movement</dt><dd id="f-upper">–</dd></div>
+          <div><dt>Upper ÷ whole</dt><dd id="f-ratio">–</dd></div>
+        </dl>
+        <canvas id="fish-chart" class="chart" style="margin-top:1rem" aria-label="Line chart of moving and upper-half fractions over the last 300 frames"></canvas>
+        <p class="muted small" style="margin-top:.6rem">Violet line: whole frame. Amber line: upper half.</p>
+        <p class="small" id="fish-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="build" aria-labelledby="build-title">
+    <div class="section-head">
+      <h2 id="build-title">Build kit</h2>
+      <p>The tank study kit clamps to a glass tank indoors. The pond study kit sits in a weatherproof box above an outdoor pond and can add a dissolved-oxygen probe.</p>
+    </div>
+    <div class="controls"><label class="field">Kit version<select id="variant"></select></label></div>
+    <div class="verdict" id="variant-note" hidden style="margin:0 0 1.5rem"></div>
+    <div class="table-scroll"><table class="data" id="bom"></table></div>
+    <p class="muted small" style="margin-top:1rem">Prices are 2026 reseller listings and estimates for planning, excluding shipping and import duty. Confirm with the supplier before ordering.</p>
+    <div class="two-col" style="margin-top:4rem">
+      <div>
+        <h3 style="margin-bottom:1rem">Assembly</h3>
+        <ol class="steps">
+          <li><div><h3>Print the mount</h3><p>Set your glass thickness and camera distance in <code>camera-mount.scad</code>, then print the case, lid, arm and clamp in PETG.</p></div></li>
+          <li><div><h3>Fit the camera and Pi</h3><p>Screw the camera behind the front window and the Pi onto the standoffs. Route the ribbon with no sharp folds.</p></div></li>
+          <li><div><h3>Add the probe</h3><p>Wire the DS18B20 with its 4.7 kΩ pull-up and hang it in the water away from the heater.</p></div></li>
+          <li><div><h3>Install and frame</h3><p>Run <code>install.sh</code>, check framing with <code>rpicam-hello</code>, then lock the clamp. Do not move it during a study.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Kit files</h3>
+        <ul class="files" id="files"><li>Loading file list</li></ul>
+        <div class="actions"><a class="btn btn-heat" href="/downloads/fish-kit.zip" download>Download all (.zip)</a><a class="btn" href="./kit/README.md">Read the manual</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="wiring" aria-labelledby="wiring-title">
+    <div class="section-head"><h2 id="wiring-title">Wiring</h2></div>
+    <div class="wiring">
+      <svg viewBox="0 0 900 300" role="img" aria-label="Wiring: Raspberry Pi 4 connected to Camera Module 3 NoIR by ribbon, and to a DS18B20 probe on GPIO 4 with a 4.7 kilo-ohm pull-up to 3.3 volts.">
+        <rect x="330" y="70" width="240" height="160" rx="14" fill="#211c45" stroke="#5fd4cf" stroke-width="2"/>
+        <text x="450" y="145" text-anchor="middle">Raspberry Pi 4</text><text x="450" y="165" text-anchor="middle" class="sub">CSI port · 40-pin header</text>
+        <rect x="40" y="40" width="210" height="74" rx="10" fill="#2b2559" stroke="#5fd4cf"/>
+        <text x="145" y="72" text-anchor="middle">Camera Module 3 NoIR</text><text x="145" y="92" text-anchor="middle" class="sub">15-pin ribbon → CSI</text>
+        <rect x="660" y="40" width="200" height="90" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="760" y="72" text-anchor="middle">DS18B20 probe</text><text x="760" y="92" text-anchor="middle" class="sub">red 3V3 pin 1 · black GND pin 6</text><text x="760" y="110" text-anchor="middle" class="sub">yellow DATA → GPIO 4 pin 7</text>
+        <rect x="660" y="180" width="200" height="64" rx="10" fill="#2b2559" stroke="#e2457e"/>
+        <text x="760" y="208" text-anchor="middle">4.7 kΩ pull-up</text><text x="760" y="226" text-anchor="middle" class="sub">between DATA and 3V3</text>
+        <path d="M250 77 H290 V120 H330" fill="none" stroke="#5fd4cf" stroke-width="2"/>
+        <path d="M570 110 H620 V85 H660" fill="none" stroke="#f6a43a" stroke-width="2"/>
+        <path d="M620 110 V212 H660" fill="none" stroke="#e2457e" stroke-width="2"/>
+        <rect x="40" y="190" width="210" height="54" rx="10" fill="none" stroke="#b9b0c9" stroke-dasharray="4 4"/>
+        <text x="145" y="222" text-anchor="middle" class="sub">850 nm IR light, own 12 V supply</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section wrap" id="software" aria-labelledby="software-title">
+    <div class="two-col">
+      <div>
+        <h2 id="software-title">Software</h2>
+        <p class="muted">The capture service records a 30-second clip every 10 minutes, keeps the original, and appends one row to <code>features.csv</code> in the exact format <code>evaluate.py</code> reads. Water temperature goes in a separate field log keyed by the clip's SHA-256.</p>
+      </div>
+<pre><code>cd fish-kit/software
+sudo ./install.sh
+sudo nano /opt/fishmon/capture.json
+sudo reboot
+
+journalctl -u fishmon -f
+python3 test_fish.py            # 8 checks, no hardware
+
+# after labelling features.csv
+python3 evaluate.py features.csv</code></pre>
+    </div>
+  </section>
+
+  <section class="section wrap" id="study" aria-labelledby="study-title">
+    <div class="section-head"><h2 id="study-title">Running the first study</h2></div>
+    <ol class="steps">
+      <li><div><h3>Record matched windows</h3><p>Pre-feed, active feeding and post-feed clips, plus routine swimming at the same times of day.</p></div></li>
+      <li><div><h3>Label from observation</h3><p>Fill the label column from what a person saw, not from the numbers. Leave uncertain clips blank.</p></div></li>
+      <li><div><h3>Hold out whole sessions</h3><p>The evaluator learns from other days and predicts the held-out day, so a lucky session cannot inflate the result.</p></div></li>
+      <li><div><h3>Report honestly</h3><p>Class counts, confusion matrix, per-class recall and false alerts per hour, across independent tanks.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="limits" aria-labelledby="limits-title">
+    <div class="two-col">
+      <div><h2 id="limits-title">What it cannot tell you</h2></div>
+      <ul class="limits">
+        <li>It measures pixel change. Glare, bubbles, pumps and camera movement change pixels too.</li>
+        <li>It does not track individual fish or measure school cohesion.</li>
+        <li>Results do not transfer between species, densities or tanks without new observations.</li>
+        <li>Health questions need independent clinical assessments.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>Oasis Agritech · Fish activity monitor</strong><br>Prototype. Field study design ready.</span>
+    <span><a href="/">All products</a></span>
+  </div>
+</footer>
+</body>
+</html>

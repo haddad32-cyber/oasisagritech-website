@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poultry sound monitor · Oasis Agritech</title>
+<meta name="description" content="A barn microphone node that separates pecking from fans and feeder motors. Analyse audio in your browser and download the build kit.">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="./coop3d.js"></script>
+<script type="module" src="./analyzer.js"></script>
+<script type="module">
+  import { renderBom, renderFiles } from "/assets/js/kit.js";
+  renderBom("./kit/", document.getElementById("bom"), { variantSelect: document.getElementById("variant"), noteEl: document.getElementById("variant-note"),
+    notes: {"Barn study kit": "<strong>Suitable for the first study.</strong>A calibrated measurement microphone with fixed gain means clips from different days and barns can be compared, which the study depends on.", "Software try-out kit": "<strong>For trying the software only. Not for a study.</strong>Many cheap USB microphones adjust their own volume, so readings cannot be compared between sessions or barns."} });
+  renderFiles("./kit/", document.getElementById("files"));
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/img/mark.svg" alt="">Oasis Agritech</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#products">Products</a>
+    <a class="optional" href="/products/ptadsp/">PTADSP</a>
+    <a class="optional" href="/products/fish/">Fish</a>
+    <a href="/products/chicken/" aria-current="page">Poultry</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="p-hero">
+    <div>
+      <p class="stage" style="--dot:#e2457e">Prototype</p>
+      <h1>Poultry sound monitor</h1>
+      <p class="lede">A sealed node listens to the barn through a microphone in its own louvred chamber and logs every clip with temperature and humidity.</p>
+      <p class="muted">The first question: can a fixed microphone tell observed pecking apart from fans and feeder motors across different days?</p>
+      <div class="actions">
+        <a class="btn btn-heat" href="#lab">Analyse a clip</a>
+        <button class="btn" id="fan3d" type="button">Turn the fan off</button>
+      </div>
+    </div>
+    <div class="viewer" id="viewer" aria-label="Interactive 3D barn scene with hens, a feeder, a fan and the sound node. Drag to rotate.">
+      <span class="hint">Drag to turn · tap the rings</span>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><a href="#lab">Analyser</a><a href="#build">Build kit</a><a href="#wiring">Wiring</a><a href="#software">Software</a><a href="#study">First study</a><a href="#limits">Limits</a></div>
+  </nav>
+
+  <section class="section wrap" id="lab" aria-labelledby="lab-title">
+    <div class="lab">
+      <div>
+        <h2 id="lab-title">Listen like the node.</h2>
+        <p class="muted">These are the three numbers the Pi stores for every clip. Pecks are short broadband clicks that push the crossing rate up; fans and motors are steady tones that raise the level without many crossings.</p>
+        <p class="muted">Use the same check to set microphone gain before a study: no more than 0.1 % of samples may clip.</p>
+        <p class="muted small">Recordings stay in your browser.</p>
+      </div>
+      <div class="console">
+        <div class="controls">
+          <label class="field">Pecks in clip<input type="number" id="a-pecks" min="0" max="200" value="40" style="width:6rem"></label>
+          <label class="field" style="grid-auto-flow:column;align-items:center;gap:.5rem"><input type="checkbox" id="a-motor" checked> Feeder motor</label>
+          <button class="btn btn-heat" id="a-demo" type="button">Play synthetic barn clip</button>
+        </div>
+        <div class="controls">
+          <button class="btn" id="a-mic" type="button">Record 10 s from my microphone</button>
+          <label class="field">Or open a WAV<input type="file" id="a-file" accept=".wav,audio/wav,audio/*"></label>
+        </div>
+        <canvas id="spec" class="chart" aria-label="Scrolling spectrogram: low frequencies at the bottom, time moving left"></canvas>
+        <dl class="readout">
+          <div><dt>Level (rms)</dt><dd id="a-rms">–</dd></div>
+          <div><dt>Crossings per second</dt><dd id="a-zcr">–</dd></div>
+          <div><dt>Clipped samples</dt><dd id="a-clip">–</dd></div>
+        </dl>
+        <div class="verdict" id="a-verdict" data-level="OK"><strong>Ready</strong>Play the synthetic clip, record from your microphone or open a WAV file.</div>
+        <p class="small" id="a-status" aria-live="polite" style="margin-top:.8rem"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="build" aria-labelledby="build-title">
+    <div class="section-head">
+      <h2 id="build-title">Build kit</h2>
+      <p>The barn study kit pairs a Raspberry Pi 4 with a calibrated measurement microphone. The software try-out kit runs the same code on a Pi Zero 2 W with a basic microphone, for learning the system only.</p>
+    </div>
+    <div class="controls"><label class="field">Kit version<select id="variant"></select></label></div>
+    <div class="verdict" id="variant-note" hidden style="margin:0 0 1.5rem"></div>
+    <div class="table-scroll"><table class="data" id="bom"></table></div>
+    <p class="muted small" style="margin-top:1rem">Prices are 2026 reseller listings and estimates for planning, excluding shipping and import duty. Confirm with the supplier before ordering.</p>
+    <div class="two-col" style="margin-top:4rem">
+      <div>
+        <h3 style="margin-bottom:1rem">Assembly</h3>
+        <ol class="steps">
+          <li><div><h3>Print the enclosure</h3><p>Set your board and microphone size in <code>mic-enclosure.scad</code> (defaults fit the UMIK-1). Print the box, lid, grille and bracket in PETG.</p></div></li>
+          <li><div><h3>Seat the microphone</h3><p>Route the USB extension through the floor collar into the grille. Add foam or an acoustic vent at the top.</p></div></li>
+          <li><div><h3>Fit the climate sensor</h3><p>Place the SHT45 in the side pocket so it reads barn air, then connect it to the I²C pins.</p></div></li>
+          <li><div><h3>Install and set gain</h3><p>Run <code>install.sh</code>, choose the microphone in <code>capture.json</code>, and set a fixed gain that never clips.</p></div></li>
+          <li><div><h3>Mount</h3><p>About 1.5 m above the litter, 2–3 m from the feeder line, away from fan outlets. Note the position in the site log.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Kit files</h3>
+        <ul class="files" id="files"><li>Loading file list</li></ul>
+        <div class="actions"><a class="btn btn-heat" href="/downloads/chicken-kit.zip" download>Download all (.zip)</a><a class="btn" href="./kit/README.md">Read the manual</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="wiring" aria-labelledby="wiring-title">
+    <div class="section-head"><h2 id="wiring-title">Wiring</h2></div>
+    <div class="wiring">
+      <svg viewBox="0 0 900 260" role="img" aria-label="Wiring: Raspberry Pi connected to a USB microphone through an extension, and to an SHT45 on I2C pins 1, 3, 5 and 6.">
+        <rect x="330" y="60" width="240" height="150" rx="14" fill="#211c45" stroke="#e2457e" stroke-width="2"/>
+        <text x="450" y="130" text-anchor="middle">Raspberry Pi 4 / Zero 2 W</text><text x="450" y="150" text-anchor="middle" class="sub">USB · 40-pin header</text>
+        <rect x="40" y="40" width="210" height="80" rx="10" fill="#2b2559" stroke="#e2457e"/>
+        <text x="145" y="72" text-anchor="middle">USB microphone</text><text x="145" y="92" text-anchor="middle" class="sub">in grille · 0.5 m extension</text>
+        <rect x="660" y="40" width="200" height="110" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="760" y="72" text-anchor="middle">SHT45</text><text x="760" y="92" text-anchor="middle" class="sub">3V3 pin 1 · SDA pin 3</text><text x="760" y="110" text-anchor="middle" class="sub">SCL pin 5 · GND pin 6</text><text x="760" y="128" text-anchor="middle" class="sub">I²C 0x44 · side pocket</text>
+        <path d="M250 80 H290 V110 H330" fill="none" stroke="#e2457e" stroke-width="2"/>
+        <path d="M570 110 H620 V95 H660" fill="none" stroke="#f6a43a" stroke-width="2"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section wrap" id="software" aria-labelledby="software-title">
+    <div class="two-col">
+      <div>
+        <h2 id="software-title">Software</h2>
+        <p class="muted">The capture service records 30 seconds every 5 minutes with <code>arecord</code>, keeps the WAV, and appends a row to <code>features.csv</code> ready for <code>evaluate.py</code>. It warns in the journal if the gain starts clipping.</p>
+      </div>
+<pre><code>cd chicken-kit/software
+sudo ./install.sh
+arecord -l                       # find the microphone
+sudo nano /opt/birdmon/capture.json
+sudo reboot
+
+journalctl -u birdmon -f
+python3 test_chicken.py          # 5 checks, no hardware</code></pre>
+    </div>
+  </section>
+
+  <section class="section wrap" id="study" aria-labelledby="study-title">
+    <div class="section-head"><h2 id="study-title">Running the first study</h2></div>
+    <ol class="steps">
+      <li><div><h3>Observe pecking</h3><p>Mark real pecking with synchronised video or a timestamped observer log.</p></div></li>
+      <li><div><h3>Record the confusers</h3><p>Feeder running with no birds, and fans at each speed. These are the sounds most likely to fool the node.</p></div></li>
+      <li><div><h3>Keep conditions fixed</h3><p>Same gain, same position, logged flock age, ventilation and climate for every session.</p></div></li>
+      <li><div><h3>Hold out whole days</h3><p>Evaluate with one day or barn left out at a time and report recall and false alerts per hour.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="limits" aria-labelledby="limits-title">
+    <div class="two-col">
+      <div><h2 id="limits-title">What it cannot tell you</h2></div>
+      <ul class="limits">
+        <li>Three numbers per clip respond to machinery and birds alike. They are a baseline to beat, not a peck detector.</li>
+        <li>Public datasets (ChickenSense, Chick Call) differ in bird age and recording setup; check before transferring results.</li>
+        <li>Heat stress or fear studies need their own annotated observations.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>Oasis Agritech · Poultry sound monitor</strong><br>Prototype. Field study design ready.</span>
+    <span><a href="/">All products</a></span>
+  </div>
+</footer>
+</body>
+</html>
