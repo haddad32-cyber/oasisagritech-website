@@ -5,6 +5,7 @@ Shared website section for independent research projects.
 - [Fish monitoring](https://github.com/haddad32-cyber/oasis-fish-monitoring)
 - [Chicken sounds monitoring](https://github.com/haddad32-cyber/oasis-chicken-sounds-monitoring)
 - [Drumline: ant vibration listening and insect pest detection](https://github.com/haddad32-cyber/oasis-drumline) ([live page](https://oasisagritech.org/products/drumline/))
+- [PivotEye: pivot-mounted potato field scanner](https://github.com/haddad32-cyber/oasis-pivoteye) ([live page](https://oasisagritech.org/products/pivoteye/))
 
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
