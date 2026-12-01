@@ -9,7 +9,7 @@ import zipfile
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent / "site"
-PRODUCTS = ["ptadsp", "fish", "chicken"]
+PRODUCTS = ["ptadsp", "fish", "chicken", "pivoteye"]
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)  # stable timestamps so unchanged kits give identical zips
 
 

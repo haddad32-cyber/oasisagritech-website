@@ -82,6 +82,52 @@ const visuals = {
       }
     };
   },
+  // Top-down pivot: the arm sweeps and the stress map paints in behind it,
+  // showing a clogged-nozzle ring and a blight patch.
+  pivot(canvas) {
+    const ctx = canvas.getContext("2d");
+    const rings = 30;
+    const value = (r, a) => {
+      let v = 0.25 + 0.06 * Math.sin(r * 0.7 + a * 3) + 0.04 * Math.sin(a * 11 - r);
+      if (r === 17) v += 0.5;                                                  // dry ring
+      const dx = r * Math.sin(a) - 21 * Math.sin(2.1), dy = r * Math.cos(a) - 21 * Math.cos(2.1);
+      v += 0.65 * Math.exp(-(dx * dx + dy * dy) / 10);                         // blight patch
+      return v;
+    };
+    const map = document.createElement("canvas"), mctx = map.getContext("2d");
+    const step = 0.05;
+    let done = 0;                                                              // wedges painted this turn
+    return (t) => {
+      const w = canvas.width, h = canvas.height, c = Math.min(w, h) / 2 - 8, cx = w / 2, cy = h / 2;
+      const sweep = (t * 0.45) % (Math.PI * 2);
+      if (map.width !== w || map.height !== h) { map.width = w; map.height = h; done = 0; }
+      const upto = Math.floor(sweep / step);
+      if (upto < done) { mctx.clearRect(0, 0, w, h); done = 0; }                // new rotation
+      for (; done < upto; done++) {
+        const a = done * step;
+        for (let r = 1; r <= rings; r++) {
+          mctx.fillStyle = ironbowCss(value(r, a), 0.92);
+          mctx.beginPath();
+          mctx.arc(cx, cy, (r / rings) * c, a - Math.PI / 2, a + step + 0.01 - Math.PI / 2);
+          mctx.arc(cx, cy, ((r - 1) / rings) * c, a + step + 0.01 - Math.PI / 2, a - Math.PI / 2, true);
+          mctx.fill();
+        }
+      }
+      ctx.fillStyle = "#15122e"; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = "#3d5e34";
+      ctx.beginPath(); ctx.arc(cx, cy, c, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(map, 0, 0);
+      ctx.strokeStyle = "#eee6d6"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.sin(sweep) * c, cy - Math.cos(sweep) * c); ctx.stroke();
+      for (let i = 1; i <= 8; i++) {
+        ctx.fillStyle = i % 3 ? "#5fd4cf" : "#f6a43a";
+        const r = (i / 8) * c;
+        ctx.beginPath(); ctx.arc(cx + Math.sin(sweep) * r, cy - Math.cos(sweep) * r, i % 3 ? 2.5 : 4, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.fillStyle = "#eee6d6"; ctx.font = "13px IBM Plex Sans, sans-serif";
+      ctx.fillText("Map builds as the pivot turns", 14, 22);
+    };
+  },
 };
 
 function fit(canvas) {

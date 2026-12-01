@@ -10,7 +10,10 @@
       "summary": "A barn-mounted node pairs a thermal camera with a depth camera and flags a pen only when heat and behaviour change together for 45 unbroken minutes. A veterinarian reviews every advisory.",
       "url": "/products/ptadsp/",
       "visual": "thermal",
-      "facts": { "Field node": "$4,450–8,350", "Software test bench": "$220–275" }
+      "facts": {
+        "Field node": "$4,450–8,350",
+        "Software test bench": "$220–275"
+      }
     },
     {
       "id": "fish",
@@ -21,7 +24,10 @@
       "summary": "A fixed camera beside the tank measures how much of the water column is moving before, during and after feeding, alongside water temperature.",
       "url": "/products/fish/",
       "visual": "fish",
-      "facts": { "Tank study kit": "$115–160", "Pond study kit": "$450–650" }
+      "facts": {
+        "Tank study kit": "$115–160",
+        "Pond study kit": "$450–650"
+      }
     },
     {
       "id": "chicken",
@@ -32,7 +38,24 @@
       "summary": "A sealed microphone node records the barn on a schedule to test whether pecking can be told apart from feeder motors and fans. Temperature and humidity are logged beside each clip.",
       "url": "/products/chicken/",
       "visual": "audio",
-      "facts": { "Barn study kit": "$190–255", "Software try-out": "$60–95" }
+      "facts": {
+        "Barn study kit": "$190–255",
+        "Software try-out": "$60–95"
+      }
+    },
+    {
+      "id": "pivoteye",
+      "name": "PivotEye",
+      "subject": "Potato field scanning",
+      "stage": "Prototype · software complete",
+      "stageColor": "#9be36b",
+      "summary": "Solar camera pods ride a centre-pivot irrigator. Each rotation maps water stress, hot spots, clogged sprinklers and suspected disease across the potato field, and tells the farmer where to walk and how much water to give. No drones, no cloud.",
+      "url": "/products/pivoteye/",
+      "visual": "pivot",
+      "facts": {
+        "Starter kit": "$1,730–2,420",
+        "Full 450 m pivot": "$6,450–9,080"
+      }
     }
   ]
 }

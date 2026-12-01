@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PivotEye · pivot-mounted crop scanner · Oasis Agritech</title>
+<meta name="description" content="Camera pods ride a centre-pivot irrigator and map water stress, hot spots, clogged sprinklers and suspected disease across a potato field every rotation. Try the field lab and download the build kit.">
+<link rel="canonical" href="https://oasisagritech.org/products/pivoteye/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oasis Agritech">
+<meta property="og:title" content="PivotEye · pivot-mounted crop scanner · Oasis Agritech">
+<meta property="og:description" content="Camera pods ride a centre-pivot irrigator and map water stress, hot spots, clogged sprinklers and suspected disease across a potato field every rotation.">
+<meta property="og:url" content="https://oasisagritech.org/products/pivoteye/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  .field-map { width: 100%; max-width: 560px; aspect-ratio: 1 / 1; display: block; margin: .4rem auto 0; }
+  .spot-list { display: grid; gap: .7rem; margin-top: 1rem; max-height: 420px; overflow: auto; }
+  .spot-list .verdict { margin-top: 0; }
+  .num-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: .8rem 1rem; margin-bottom: 1.2rem; }
+  .num-grid input { width: 100%; box-sizing: border-box; }
+  .legend-ramp { display: flex; align-items: center; gap: .6rem; font-size: var(--step--1); color: var(--sand-dim); margin-top: .6rem; }
+  .legend-ramp i { display: inline-block; width: 120px; height: 8px; border-radius: 4px; background: var(--ironbow); }
+</style>
+<script type="module" src="./pivot3d.js"></script>
+<script type="module" src="./lab.js"></script>
+<script type="module">
+  import { renderBom, renderFiles } from "/assets/js/kit.js";
+  renderBom("./kit/", document.getElementById("bom"), { variantSelect: document.getElementById("variant"), noteEl: document.getElementById("variant-note"),
+    notes: {
+      "Starter: end tower + 6 cameras": "<strong>Start here.</strong>The office hub, the end-tower smart pod and six cheap pods on the outer spans prove the whole chain (photos, map, hot spots, water advice) on the outer rings, where most of the field area is. Add pods later; the software doesn't care how many there are.",
+      "Full 450 m pivot": "<strong>Every ring, every rotation.</strong>Three smart pods for water stress and vigour, about 35 cheap pods for disease and pest damage, three trap cameras, weather station and soil probes."
+    } });
+  renderFiles("./kit/", document.getElementById("files"));
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/img/mark.svg" alt="">Oasis Agritech</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#products">Products</a>
+    <a class="optional" href="/products/ptadsp/">PTADSP</a>
+    <a class="optional" href="/products/fish/">Fish</a>
+    <a class="optional" href="/products/chicken/">Poultry</a>
+    <a href="/products/pivoteye/" aria-current="page">PivotEye</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="p-hero">
+    <div>
+      <p class="stage" style="--dot:#9be36b">Prototype · software complete, hardware build next</p>
+      <h1>PivotEye</h1>
+      <p class="lede">Camera pods ride the centre-pivot irrigator. Every time it turns, they photograph the whole potato field, and a Raspberry Pi in the farm office maps water stress, hot spots, clogged sprinklers and suspected disease.</p>
+      <p class="muted">No drones (not allowed in Egypt), no satellites, no cloud. The pivot already passes over every square metre on a schedule. The dashboard is in Arabic and English, works without internet, and tells the farmer where to walk and how much water to give.</p>
+      <div class="actions">
+        <a class="btn btn-heat" href="#lab">Scan a field</a>
+        <button class="btn" id="scan3d" type="button">Hide the map</button>
+        <button class="btn" id="pause3d" type="button">Stop the pivot</button>
+      </div>
+    </div>
+    <div class="viewer" id="viewer" aria-label="Interactive 3D model of a centre pivot with camera pods; the field map builds as the arm turns. Drag to rotate.">
+      <span class="hint">Drag to turn · tap the rings</span>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap"><a href="#lab">Field lab</a><a href="#water">Water today</a><a href="#build">Build kit</a><a href="#wiring">Wiring</a><a href="#software">Software</a><a href="#study">First season</a><a href="#limits">Limits</a></div>
+  </nav>
+
+  <section class="section wrap" id="lab" aria-labelledby="lab-title">
+    <div class="lab">
+      <div>
+        <h2 id="lab-title">Scan a field.</h2>
+        <p class="muted">One rotation of a 450 m pivot, as the office hub sees it: a grid of 10 m cells. Pick a problem, run a pass, and see what the system flags and where it sends the farmer.</p>
+        <p class="muted">This is the hub's real decision code. A cell is flagged when it is clearly worse than the rest of the field (3 robust standard deviations) or than the same cell last pass. Touching cells form a hot spot, and lone cells are ignored. A group that fills most of a ring is a sprinkler fault.</p>
+        <p class="muted">Water stress and vigour are measured only on the three smart-pod rings (dashed), as in the real build. Disease is photographed on every ring.</p>
+        <p class="muted small">Run "A week later" on the blight field to watch the patch grow. Nothing leaves your browser.</p>
+      </div>
+      <div class="console">
+        <div class="controls">
+          <label class="field">Field<select id="pe-scenario"></select></label>
+          <label class="field">Map layer
+            <select id="pe-layer">
+              <option value="disease">Suspected disease (all rings)</option>
+              <option value="cwsi">Water stress (smart rings)</option>
+              <option value="ndvi">Plant vigour (smart rings)</option>
+            </select>
+          </label>
+          <button class="btn btn-heat" id="pe-pass" type="button">Run a pass</button>
+          <button class="btn" id="pe-week" type="button">A week later</button>
+        </div>
+        <p class="muted small" id="pe-note"></p>
+        <canvas id="pe-map" class="field-map" aria-label="Top-down map of the pivot circle coloured by the selected layer; hot spots are outlined."></canvas>
+        <p class="legend-ramp"><span>low</span><i></i><span>high stress / damage</span></p>
+        <dl class="readout">
+          <div><dt>Cells mapped</dt><dd id="pe-cells">–</dd></div>
+          <div><dt>Hot spots</dt><dd id="pe-count">–</dd></div>
+          <div><dt>Sprinkler faults</dt><dd id="pe-rings">–</dd></div>
+        </dl>
+        <div class="spot-list" id="pe-spots" aria-live="polite"></div>
+        <p class="small" id="pe-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="water" aria-labelledby="water-title">
+    <div class="lab">
+      <div>
+        <h2 id="water-title">How much water today?</h2>
+        <p class="muted">The hub takes yesterday's weather from the station, works out reference evapotranspiration with FAO-56 Penman-Monteith, multiplies by the potato crop coefficient for the current growth stage, and checks the soil probes.</p>
+        <p class="muted">The answer is in the terms a pivot operator uses: millimetres, the speed setting, and how long the pass takes.</p>
+        <p class="muted small">Same code as the hub. Field at 30.4° N, 30 m above sea level.</p>
+      </div>
+      <div class="console">
+        <div class="controls">
+          <label class="field">Weather<select id="pw-preset"></select></label>
+          <label class="field">Growth stage<select id="pw-stage"></select></label>
+        </div>
+        <div class="num-grid">
+          <label class="field">Max temp °C<input type="number" id="pw-tmax" step="0.5"></label>
+          <label class="field">Min temp °C<input type="number" id="pw-tmin" step="0.5"></label>
+          <label class="field">Max humidity %<input type="number" id="pw-rhmax" min="0" max="100"></label>
+          <label class="field">Min humidity %<input type="number" id="pw-rhmin" min="0" max="100"></label>
+          <label class="field">Wind m/s<input type="number" id="pw-wind" step="0.1" min="0"></label>
+          <label class="field">Sun MJ/m²<input type="number" id="pw-solar" step="0.5" min="0"></label>
+          <label class="field">Day of year<input type="number" id="pw-doy" min="1" max="365"></label>
+          <label class="field">Soil probe %<input type="number" id="pw-soil" placeholder="no probe" step="0.5"></label>
+          <label class="field">mm at 100 %<input type="number" id="pw-m100" value="4" step="0.5" min="0.5"></label>
+          <label class="field">Hours/turn at 100 %<input type="number" id="pw-rot" value="20" step="1" min="1"></label>
+        </div>
+        <dl class="readout">
+          <div><dt>Reference ET</dt><dd id="pw-et0">–</dd></div>
+          <div><dt>Crop use</dt><dd id="pw-crop">–</dd></div>
+          <div><dt>Give</dt><dd id="pw-mm">–</dd></div>
+          <div><dt>Pivot setting</dt><dd id="pw-pct">–</dd></div>
+          <div><dt>Pass takes</dt><dd id="pw-hours">–</dd></div>
+        </dl>
+        <div class="verdict" id="pw-verdict" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="build" aria-labelledby="build-title">
+    <div class="section-head">
+      <h2 id="build-title">Build kit</h2>
+      <p>Everything runs on small solar panels, so nothing is wired into the pivot's 380 V. Start with the end tower and six cameras; add the rest when the first stage works.</p>
+    </div>
+    <div class="controls"><label class="field">Kit version<select id="variant"></select></label></div>
+    <div class="verdict" id="variant-note" hidden style="margin:0 0 1.5rem"></div>
+    <div class="table-scroll"><table class="data" id="bom"></table></div>
+    <p class="muted small" style="margin-top:1rem">Prices are 2026 planning estimates, excluding shipping and import duty. <strong>Confirm Egyptian import rules for the thermal camera and the Wi-Fi gear (NTRA type approval, customs clearance) before ordering.</strong></p>
+    <div class="two-col" style="margin-top:4rem">
+      <div>
+        <h3 style="margin-bottom:1rem">Build in stages</h3>
+        <ol class="steps">
+          <li><div><h3>Bench</h3><p>Build the hub and one smart pod. Self-test the cameras, then run the pod with a simulated turning pivot (<code>--bench-angle-step</code>) and watch it appear on the dashboard. Then leave it in the sun for 3 days: no reboots, CPU under 80 °C, battery above 30 %.</p></div></li>
+          <li><div><h3>End tower</h3><p>Survey the pivot centre and tower distances. Mount the end-tower pod on an arm 1.5–2 m ahead of the drop hoses, plus two access points. Check the angle updates and the photos are dry and sharp.</p></div></li>
+          <li><div><h3>Six cameras</h3><p>Add six cheap pods on the outer spans. Their rings appear on the map, and "photos waiting" stays low.</p></div></li>
+          <li><div><h3>Everything else</h3><p>The other pods, weather station, soil probes and traps. One full rotation: every ring has data, and the water card and blight badge show values.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Kit files</h3>
+        <ul class="files" id="files"><li>Loading file list</li></ul>
+        <div class="actions"><a class="btn btn-heat" href="/downloads/pivoteye-kit.zip" download>Download all (.zip)</a><a class="btn" href="./kit/README.md">Read the manual</a><a class="btn" href="https://github.com/haddad32-cyber/oasis-pivoteye">Source on GitHub</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="wiring" aria-labelledby="wiring-title">
+    <div class="section-head"><h2 id="wiring-title">Wiring: smart pod</h2><p>Cheap pods need only the camera ribbon and power.</p></div>
+    <div class="wiring">
+      <svg viewBox="0 0 900 340" role="img" aria-label="Smart pod wiring: Raspberry Pi 5 connected to a colour camera on CAM 0 and a NoIR camera on CAM 1, a FLIR Lepton on SPI0 and I2C, an SHT45 on I2C, a GPS on the UART, and a solar battery through a 5 volt buck converter.">
+        <rect x="335" y="95" width="230" height="150" rx="14" fill="#211c45" stroke="#9be36b" stroke-width="2"/>
+        <text x="450" y="160" text-anchor="middle">Raspberry Pi 5</text><text x="450" y="180" text-anchor="middle" class="sub">CAM 0 · CAM 1 · 40-pin header</text>
+        <rect x="30" y="30" width="220" height="62" rx="10" fill="#2b2559" stroke="#5fd4cf"/>
+        <text x="140" y="58" text-anchor="middle">Camera Module 3 Wide</text><text x="140" y="76" text-anchor="middle" class="sub">colour → CAM 0</text>
+        <rect x="30" y="112" width="220" height="62" rx="10" fill="#2b2559" stroke="#5fd4cf"/>
+        <text x="140" y="140" text-anchor="middle">Camera Module 3 Wide NoIR</text><text x="140" y="158" text-anchor="middle" class="sub">+ 720 nm filter → CAM 1</text>
+        <rect x="30" y="194" width="220" height="112" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="140" y="220" text-anchor="middle">FLIR Lepton 3.5 breakout</text>
+        <text x="140" y="240" text-anchor="middle" class="sub">VIN 3V3 pin 1 · GND pin 6</text>
+        <text x="140" y="258" text-anchor="middle" class="sub">CS GPIO8 p24 · MISO GPIO9 p21</text>
+        <text x="140" y="276" text-anchor="middle" class="sub">CLK GPIO11 p23</text>
+        <text x="140" y="294" text-anchor="middle" class="sub">SDA GPIO2 p3 · SCL GPIO3 p5</text>
+        <rect x="650" y="30" width="220" height="74" rx="10" fill="#2b2559" stroke="#e2457e"/>
+        <text x="760" y="58" text-anchor="middle">SHT45 air sensor</text><text x="760" y="76" text-anchor="middle" class="sub">3V3 p17 · GND p9</text><text x="760" y="94" text-anchor="middle" class="sub">shares SDA/SCL with the Lepton</text>
+        <rect x="650" y="124" width="220" height="74" rx="10" fill="#2b2559" stroke="#e2457e"/>
+        <text x="760" y="152" text-anchor="middle">GPS (end tower only)</text><text x="760" y="170" text-anchor="middle" class="sub">5V p2 · GND p14</text><text x="760" y="188" text-anchor="middle" class="sub">TX→GPIO15 p10 · RX←GPIO14 p8</text>
+        <rect x="650" y="218" width="220" height="88" rx="10" fill="none" stroke="#b9b0c9" stroke-dasharray="4 4"/>
+        <text x="760" y="246" text-anchor="middle" class="sub">50 W panel → controller</text><text x="760" y="264" text-anchor="middle" class="sub">→ 12 V 20 Ah LiFePO4</text><text x="760" y="282" text-anchor="middle" class="sub">→ 12→5 V 5 A buck → USB-C</text>
+        <path d="M250 61 H300 V130 H335" fill="none" stroke="#5fd4cf" stroke-width="2"/>
+        <path d="M250 143 H300 V150 H335" fill="none" stroke="#5fd4cf" stroke-width="2"/>
+        <path d="M250 250 H300 V210 H335" fill="none" stroke="#f6a43a" stroke-width="2"/>
+        <path d="M565 130 H610 V67 H650" fill="none" stroke="#e2457e" stroke-width="2"/>
+        <path d="M565 165 H650" fill="none" stroke="#e2457e" stroke-width="2"/>
+        <path d="M565 215 H610 V262 H650" fill="none" stroke="#b9b0c9" stroke-width="2" stroke-dasharray="4 4"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="section wrap" id="software" aria-labelledby="software-title">
+    <div class="two-col">
+      <div>
+        <h2 id="software-title">Software</h2>
+        <p class="muted">Each pod photographs every ~8 m of travel in daylight. It queues the photos so they survive Wi-Fi loss and power cuts, and uploads them to the hub. The hub works out where each photo was taken, groups photos into rotations and 10 m cells, and runs the hot-spot, disease, trap, water and blight logic. It then serves the dashboard on the farm Wi-Fi.</p>
+        <p class="muted">The full source, with 220 tests that run without hardware, is on <a href="https://github.com/haddad32-cyber/oasis-pivoteye">GitHub</a>. Issues and pull requests are welcome.</p>
+        <p class="muted">Arabic first, English one tap away. The dashboard shows the field map with layers and history, hot spots with photos and walking directions, today's water, blight risk, trap counts and a health strip for the pods.</p>
+      </div>
+<pre><code>cd pivoteye-kit/software
+sudo scripts/install_hub.sh          # office hub
+sudo scripts/install_node.sh smart-3 # each pod
+python3 test_pivoteye.py             # 12 checks, no hardware
+
+# try the dashboard with a simulated field
+python3 scripts/fake_season.py --config farm.example.yaml \
+    --db demo.db --data demo-data</code></pre>
+    </div>
+  </section>
+
+  <section class="section wrap" id="study" aria-labelledby="study-title">
+    <div class="section-head"><h2 id="study-title">The first season</h2><p>The question: does a pivot scan send the farmer to the right spot sooner than routine scouting?</p></div>
+    <ol class="steps">
+      <li><div><h3>Walk every hot spot</h3><p>Write down what is really there: water stress, which disease, pests, a nozzle fault, or nothing. Record problems the scouts found that PivotEye missed.</p></div></li>
+      <li><div><h3>Calibrate water stress</h3><p>Compare the stress map with the soil probes and a hand-feel check at three spots a week, and log the advice against what was applied.</p></div></li>
+      <li><div><h3>Label photos weekly</h3><p>Export the photos most worth labelling and correct the AI's boxes in CVAT, using the walk notes.</p></div></li>
+      <li><div><h3>Train, then trust</h3><p>Train the disease model on the farm's own photos. Results stay "suspected" until late blight precision reaches 0.8 on photos the model never saw.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="limits" aria-labelledby="limits-title">
+    <div class="two-col">
+      <div><h2 id="limits-title">What it cannot tell you</h2></div>
+      <ul class="limits">
+        <li>It sees the canopy from above. Tuber diseases, nematodes and root problems show only when the leaves change.</li>
+        <li>Water stress is measured on three rings and inferred between them. Wet leaves read cool, so readings taken just after the sprinklers are thrown away.</li>
+        <li>Disease detection is weak until it is trained on this farm's own photos. Aphids are too small for the cameras; the traps count them.</li>
+        <li>Water advice is a guide. Without a flow meter it doesn't know what the pivot actually applied.</li>
+        <li>Thermal cameras and radios need import approval in Egypt. Check before ordering.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>Oasis Agritech · PivotEye</strong><br>Prototype. Software complete and tested; hardware build next.</span>
+    <span><a href="/">All products</a></span>
+  </div>
+</footer>
+</body>
+</html>

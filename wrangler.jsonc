@@ -3,8 +3,16 @@
   // Deploy with: npx wrangler deploy
   "name": "oasis-agritech-project-catalog",
   "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": {
     "directory": "./site",
+    "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // Keep these: they attach the Worker to the real domain.
+  "routes": [
+    { "pattern": "oasisagritech.org", "custom_domain": true },
+    { "pattern": "www.oasisagritech.org", "custom_domain": true }
+  ]
 }

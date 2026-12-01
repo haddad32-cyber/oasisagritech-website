@@ -1,0 +1,18 @@
+{
+  "name": "oasis-agritech-site",
+  "private": true,
+  "description": "oasisagritech.org: product catalogue with working prototypes and build kits",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "kits": "python tools/build_kits.py",
+    "test": "node --test tests/ && python tools/run_kit_tests.py",
+    "deploy": "python tools/build_kits.py && node --test tests/ && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
