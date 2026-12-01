@@ -1,0 +1,10 @@
+{
+  "site": "farm1",
+  "enclosure": "tank1",
+  "out_dir": "/var/lib/fishmon",
+  "interval_minutes": 10,
+  "clip_seconds": 30,
+  "fps": 15,
+  "width": 1280,
+  "height": 720
+}

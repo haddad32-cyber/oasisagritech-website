@@ -66,11 +66,11 @@ export function createViewer(container, { cameraPos = [3.2, 2.2, 3.6], target = 
   const updaters = [];
   let visible = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(container);
-  const clock = new THREE.Clock();
+  const start = performance.now();
 
   renderer.setAnimationLoop(() => {
     if (!visible) return;
-    const t = clock.getElapsedTime();
+    const t = (performance.now() - start) / 1000;
     for (const fn of updaters) fn(t);
     controls.update();
     renderer.render(scene, camera);

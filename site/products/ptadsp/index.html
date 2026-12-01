@@ -5,8 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PTADSP v13 · Livestock group surveillance · Oasis Agritech</title>
 <meta name="description" content="A barn node that flags livestock groups for veterinary review when thermal and behaviour signals agree for 45 minutes. Try the replay lab and download the build kit.">
+<link rel="canonical" href="https://oasisagritech.org/products/ptadsp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oasis Agritech">
+<meta property="og:title" content="PTADSP v13 · Livestock group surveillance · Oasis Agritech">
+<meta property="og:description" content="A barn node that flags livestock groups for veterinary review when thermal and behaviour signals agree for 45 minutes. Try the replay lab and download the build kit.">
+<meta property="og:url" content="https://oasisagritech.org/products/ptadsp/">
+<meta property="og:image" content="https://oasisagritech.org/assets/img/og-ptadsp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Concept rendering of the PTADSP sensor node mounted on a barn post">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#15122e">
 <link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
@@ -45,7 +57,7 @@
         <a class="btn" href="/downloads/ptadsp-kit.zip" download>Download build kit (.zip)</a>
       </div>
     </div>
-    <div class="viewer" id="viewer" aria-label="Interactive 3D model of the PTADSP node. Drag to rotate, scroll to zoom.">
+    <div class="viewer" id="viewer" role="group" aria-label="Interactive 3D model of the PTADSP node. Drag to rotate, scroll to zoom.">
       <span class="hint">Drag to turn · tap the rings</span>
     </div>
   </section>
@@ -66,7 +78,7 @@
       <div class="console">
         <div class="controls">
           <label class="field">Scenario<select id="scenario"></select></label>
-          <label class="field">Replay time <output id="clock">00:45</output><input id="minute" type="range" min="0" max="60" value="45"></label>
+          <label class="field">Replay time <output id="clock">00:45</output><input id="minute" type="range" min="0" max="60" value="45" aria-label="Replay time in minutes"></label>
         </div>
         <div class="tracks" id="tracks"></div>
         <div class="ends"><span>00:00</span><span>01:00 UTC</span></div>
@@ -211,7 +223,7 @@ python3 test_bench.py        # 7 automated checks</code></pre>
         </ol>
       </div>
       <figure style="margin:0">
-        <img src="./node.png" alt="Concept rendering of a sealed barn-mounted sensor enclosure" style="border-radius:22px;border:1px solid var(--line)">
+        <img src="./node.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Concept rendering of a sealed barn-mounted sensor enclosure" style="border-radius:22px;border:1px solid var(--line);height:auto">
         <figcaption class="muted small" style="margin-top:.6rem">Concept rendering of the field node.</figcaption>
       </figure>
     </div>

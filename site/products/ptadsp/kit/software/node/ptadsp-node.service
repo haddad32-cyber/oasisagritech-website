@@ -1,0 +1,15 @@
+[Unit]
+Description=PTADSP node collector
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ptadsp
+WorkingDirectory=/opt/ptadsp/node
+ExecStart=/opt/ptadsp/venv/bin/python /opt/ptadsp/node/collector.py --config /opt/ptadsp/node/config.json
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

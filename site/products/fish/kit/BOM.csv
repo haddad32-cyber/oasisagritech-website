@@ -1,0 +1,22 @@
+variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
+Tank study kit,U1,Raspberry Pi 4 Model B (2 GB),"Runs capture and feature extraction; a Pi 5 also works",1,45,55,Raspberry Pi approved reseller
+Tank study kit,U2,Raspberry Pi Camera Module 3 NoIR,"12 MP IMX708, no IR-cut filter so 850 nm lighting works at night",1,25,30,Raspberry Pi approved reseller
+Tank study kit,U3,DS18B20 waterproof temperature probe,"Stainless sheath, 1 m lead, ±0.5 °C, 1-Wire",1,4,10,Adafruit 381 / DFRobot / local
+Tank study kit,R1,4.7 kΩ resistor,1-Wire pull-up between DATA and 3V3,1,0.1,0.2,Any electronics supplier
+Tank study kit,W1,Camera ribbon cable 300 mm,15-pin FFC (Pi 4),1,2,4,Raspberry Pi approved reseller
+Tank study kit,W2,Jumper wires female–female,For the probe to the header,3,0.1,0.2,Any electronics supplier
+Tank study kit,PS1,Raspberry Pi 15 W USB-C power supply,5.1 V 3 A,1,8,10,Raspberry Pi approved reseller
+Tank study kit,M1,microSD card 64 GB high endurance,Holds about 3 weeks of 30 s clips every 10 min,1,12,18,SanDisk High Endurance or Samsung PRO Endurance
+Tank study kit,E1,Printed camera case and rim clamp,"camera-mount.scad: case, arm, clamp; PETG ≈ 120 g",1,4,8,Print in-house
+Tank study kit,E2,Screws,"Pi M2.5×6 ×4, camera M2×5 ×4, clamp M4×20 thumb screw + nut",1,3,5,Any hardware supplier
+Tank study kit,L1,850 nm IR illuminator (optional),"12 V, 6 LEDs or more, for night recordings with the NoIR camera",1,10,20,Any CCTV supplier
+Pond study kit,U1,Raspberry Pi 5 (4 GB),Faster decoding for 1080p clips,1,60,70,Raspberry Pi approved reseller
+Pond study kit,U2,Raspberry Pi Camera Module 3 Wide NoIR,"120° FOV, no IR-cut filter",1,35,40,Raspberry Pi approved reseller
+Pond study kit,U3,DS18B20 waterproof temperature probe,"Stainless, 3 m lead",1,6,12,DFRobot / local
+Pond study kit,U4,Dissolved oxygen kit (optional),"Atlas Scientific EZO-DO circuit + lab grade DO probe, I²C",1,300,450,Atlas Scientific (confirm price)
+Pond study kit,R1,4.7 kΩ resistor,1-Wire pull-up,1,0.1,0.2,Any electronics supplier
+Pond study kit,W1,Pi 5 camera cable 500 mm,22-pin to 15-pin FFC,1,3,5,Raspberry Pi approved reseller
+Pond study kit,PS1,Raspberry Pi 27 W USB-C power supply,5.1 V 5 A,1,12,14,Raspberry Pi approved reseller
+Pond study kit,M1,microSD card 128 GB high endurance,Holds about 6 weeks of clips,1,18,25,SanDisk High Endurance
+Pond study kit,E1,IP66 junction box 150×110×70 mm with clear lid,Camera looks down through the lid; add a sunshade,1,12,25,Hammond / Fibox / local electrical supplier
+Pond study kit,E2,IP68 cable glands M16,Power and probe leads,2,1,3,Any electrical supplier

@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 2384,
+      "path": "BOM.csv",
+      "sha256": "33101df48c4f48e876610b67071f42223f69b73af95b3a2f93fb0745e83d5d71"
+    },
+    {
+      "bytes": 3626,
+      "path": "hardware/mic-enclosure.scad",
+      "sha256": "9f3968dd31df5b4c3cac8f185c7cf852559e3d442ddd64a3c7770c61e1ed5e5a"
+    },
+    {
+      "bytes": 4609,
+      "path": "README.md",
+      "sha256": "93197ebdca2b30cba3251470590ab92c742bd914c7a44a58804540b9bd727428"
+    },
+    {
+      "bytes": 291,
+      "path": "software/birdmon.service",
+      "sha256": "fa42b3cd538707c11107abc05bed3a7eec83b335f32b1709702f3588655ef4b4"
+    },
+    {
+      "bytes": 174,
+      "path": "software/capture.example.json",
+      "sha256": "946c9fcb2b1150e5d2c693c41db6c9314734d49806ab0599218484eb9851cff3"
+    },
+    {
+      "bytes": 3921,
+      "path": "software/capture.py",
+      "sha256": "56b0031e6dec267d3e59ebaa550fbc2effd7c474be542b5e5cea214a084b9f89"
+    },
+    {
+      "bytes": 1514,
+      "path": "software/evaluate.py",
+      "sha256": "97298986c4541f0ade258839d6a7e3fb589bbbfa7907e8dbd275101668984267"
+    },
+    {
+      "bytes": 1098,
+      "path": "software/install.sh",
+      "sha256": "ca6c53ed8e4826b4b5bfd51bf19e59452c2400e772c3bcef7f59a8b3a9d51643"
+    },
+    {
+      "bytes": 1845,
+      "path": "software/monitor.py",
+      "sha256": "6f13d9a00d3ce52708a1d4c7f811dabfd946343e28a8565b353ec1bfc544fc92"
+    },
+    {
+      "bytes": 6,
+      "path": "software/requirements.txt",
+      "sha256": "e09f656c130b9c08b2c5ab7187c891295e449ed77febea2a6ceee9cc98ccb0fc"
+    },
+    {
+      "bytes": 3465,
+      "path": "software/test_chicken.py",
+      "sha256": "30e0db35fe86466b8d1d0bd414a2683a09e43122eb7e48bbf10c7f6d5070d3f7"
+    }
+  ],
+  "product": "chicken"
+}

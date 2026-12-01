@@ -141,7 +141,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .kit-facts dt { font-size: var(--step--1); color: var(--sand-dim); }
 .kit-facts dd { margin: 0; font-family: var(--display); font-size: var(--step-1); }
 @media (max-width: 820px) {
-  .product-row { grid-template-columns: 1fr; }
+  .product-row { grid-template-columns: minmax(0, 1fr); }
   .product-row:nth-child(even) .product-visual { order: 0; }
 }
 
@@ -163,13 +163,13 @@ p { margin: 0 0 1em; max-width: 66ch; }
 .viewer canvas:active { cursor: grabbing; }
 .viewer .hint { position: absolute; right: 1rem; bottom: .9rem; font-size: var(--step--1); color: var(--sand-dim); pointer-events: none; }
 .hotspot { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); pointer-events: auto; }
-.hotspot button { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--hot); background: rgba(226, 69, 126, .55); cursor: pointer; padding: 0; box-shadow: 0 0 0 0 rgba(255, 235, 176, .6); animation: ping 2.4s infinite; }
+.hotspot button { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--hot); background: rgba(226, 69, 126, .55); cursor: pointer; padding: 0; box-shadow: 0 0 0 0 rgba(255, 235, 176, .6); animation: ping 2.4s infinite; }
 .hotspot .label { position: absolute; left: 30px; top: 50%; transform: translateY(-50%); white-space: nowrap; background: rgba(15, 12, 36, .92); border: 1px solid var(--line-strong); padding: .45rem .7rem; border-radius: var(--radius-s); font-size: var(--step--1); opacity: 0; pointer-events: none; transition: opacity .15s; max-width: 260px; white-space: normal; width: max-content; }
 .hotspot:hover .label, .hotspot button:focus-visible + .label, .hotspot.open .label { opacity: 1; }
 .hotspot .label strong { display: block; font-family: var(--display); font-weight: 600; font-size: .85rem; }
 @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255, 235, 176, .55); } 70%, 100% { box-shadow: 0 0 0 14px rgba(255, 235, 176, 0); } }
 @media (prefers-reduced-motion: reduce) { .hotspot button { animation: none; } }
-@media (max-width: 900px) { .p-hero { grid-template-columns: 1fr; min-height: 0; } }
+@media (max-width: 900px) { .p-hero { grid-template-columns: minmax(0, 1fr); min-height: 0; } }
 
 .section { scroll-margin-top: 110px; }
 .subnav { position: sticky; top: 62px; z-index: 20; background: rgba(21, 18, 46, .92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
@@ -180,7 +180,7 @@ p { margin: 0 0 1em; max-width: 66ch; }
 /* ---------- lab / working prototype ---------- */
 .lab { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .lab h2 { font-size: var(--step-3); margin-bottom: 1rem; }
-@media (max-width: 900px) { .lab { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .lab { grid-template-columns: minmax(0, 1fr); } }
 .console { background: var(--night-deep); border: 1px solid var(--line); border-radius: var(--radius-l); padding: clamp(1rem, 2.5vw, 1.8rem); }
 .controls { display: flex; flex-wrap: wrap; gap: 1rem 1.4rem; align-items: end; margin-bottom: 1.2rem; }
 label.field { display: grid; gap: .35rem; font-size: var(--step--1); color: var(--sand-dim); }
@@ -226,7 +226,7 @@ table.data tfoot td { font-family: var(--display); font-weight: 600; border-bott
 .steps p { color: var(--sand-dim); margin: 0; }
 
 .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); }
-@media (max-width: 820px) { .two-col { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .two-col { grid-template-columns: minmax(0, 1fr); } }
 
 pre, code { font-family: "IBM Plex Mono", Consolas, monospace; font-size: .88em; }
 pre { background: var(--night-deep); border: 1px solid var(--line); border-radius: var(--radius-s); padding: 1rem 1.1rem; overflow-x: auto; line-height: 1.55; }

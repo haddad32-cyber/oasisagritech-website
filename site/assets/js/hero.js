@@ -116,12 +116,12 @@ if (canvas) {
 
   let visible = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
-  const clock = new THREE.Clock();
+  const start = performance.now();
   const still = reducedMotion();
   const ray = new THREE.Vector3();
 
   function frame() {
-    const t = still ? 8 : clock.getElapsedTime();
+    const t = still ? 8 : (performance.now() - start) / 1000;
     pointer.x += (pointer.tx - pointer.x) * 0.04;
     pointer.y += (pointer.ty - pointer.y) * 0.04;
     camera.position.x = pointer.x * 2.2;

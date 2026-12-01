@@ -1,0 +1,13 @@
+[Unit]
+Description=Poultry sound monitor capture
+After=time-sync.target
+
+[Service]
+User=birdmon
+WorkingDirectory=/opt/birdmon
+ExecStart=/opt/birdmon/venv/bin/python /opt/birdmon/capture.py --config /opt/birdmon/capture.json
+Restart=always
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

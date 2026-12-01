@@ -1,0 +1,60 @@
+{
+  "files": [
+    {
+      "bytes": 2646,
+      "path": "BOM.csv",
+      "sha256": "88aa2670c77ef4b9a00bcde8f9e5821beb433c105e81a161b5c1b32d09cb6653"
+    },
+    {
+      "bytes": 3315,
+      "path": "hardware/camera-mount.scad",
+      "sha256": "4f89d92a4cab5dbc5a2dc31b619dd40ef03549e335c105495c799de221589ed0"
+    },
+    {
+      "bytes": 4854,
+      "path": "README.md",
+      "sha256": "fd2c667542c212e9a626377d313036c05ae079049e33ccdac1325f35a92d0a78"
+    },
+    {
+      "bytes": 184,
+      "path": "software/capture.example.json",
+      "sha256": "a3cd9f33e31f2d4d94c3877ddb92546cfbe6c078decc7922b33a91f5b3e82ffd"
+    },
+    {
+      "bytes": 4547,
+      "path": "software/capture.py",
+      "sha256": "b63480e239f3b5a34989cef5e2e91f0d6711bacac9e023a6e49313324af8660c"
+    },
+    {
+      "bytes": 1514,
+      "path": "software/evaluate.py",
+      "sha256": "97298986c4541f0ade258839d6a7e3fb589bbbfa7907e8dbd275101668984267"
+    },
+    {
+      "bytes": 282,
+      "path": "software/fishmon.service",
+      "sha256": "c411211f0b46c34a86eea62132f8f06b94ee461385d9bfed6fda08da2f0c61bc"
+    },
+    {
+      "bytes": 1061,
+      "path": "software/install.sh",
+      "sha256": "7b0248194feb94eb9bc3f516e5b1322c81fcd6cf6ab6e5e4ff86fa8371e24c58"
+    },
+    {
+      "bytes": 1924,
+      "path": "software/monitor.py",
+      "sha256": "095222cbe43efc98d4b4b8d139ec574b687294fd1ed5bcbf09c29b0f203a43cd"
+    },
+    {
+      "bytes": 29,
+      "path": "software/requirements.txt",
+      "sha256": "fdde51696d8ef04cd42aa6a7f0dfbc63418e092c365254e86e982014298e9ee3"
+    },
+    {
+      "bytes": 3665,
+      "path": "software/test_fish.py",
+      "sha256": "4ac561e6fe1118622130a0641ce04efeb09fc84a77bd9296ab988a904f1940cc"
+    }
+  ],
+  "product": "fish"
+}
