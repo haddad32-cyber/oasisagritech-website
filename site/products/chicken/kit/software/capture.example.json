@@ -1,0 +1,9 @@
+{
+  "site": "farm1",
+  "enclosure": "barn1",
+  "out_dir": "/var/lib/birdmon",
+  "interval_minutes": 5,
+  "clip_seconds": 30,
+  "rate": 48000,
+  "alsa_device": "plughw:1,0"
+}

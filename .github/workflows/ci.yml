@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy
+      - name: Website and browser prototypes (incl. parity with Python)
+        run: node --test "tests/*.test.mjs"
+        env:
+          PYTHON: python
+      - name: Kit software (no hardware needed)
+        # The PTADSP bench has a Tk GUI test, which needs a virtual display
+        run: xvfb-run -a python tools/run_kit_tests.py

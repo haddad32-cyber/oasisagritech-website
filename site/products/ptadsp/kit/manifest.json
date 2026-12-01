@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "bytes": 4355,
+      "path": "BOM.csv",
+      "sha256": "f7e6300f0db7d4b07f2bdcb1fe1a51e634ccf444f0f17a09ead8f767ae163d3d"
+    },
+    {
+      "bytes": 5498,
+      "path": "hardware/enclosure.scad",
+      "sha256": "ac1dd260767d240744b01ea8f44590933855a5f8f027767bef93adf0266f76c4"
+    },
+    {
+      "bytes": 8317,
+      "path": "README.md",
+      "sha256": "a3321eee6bd25da14ffee9fda6bd01d9d92fcbc3cce51d62784f2a44b63a558b"
+    },
+    {
+      "bytes": 12593,
+      "path": "software/bench/ptadsp.py",
+      "sha256": "bd1ad4a51c598d9ee04e14f8e52aedb2957cd75b78095aadaf00db7976e34bb6"
+    },
+    {
+      "bytes": 3961,
+      "path": "software/bench/sample.csv",
+      "sha256": "db7f02efd3766037d67283d909767a7864cb8e0de20c31d9530f0c6690c76b87"
+    },
+    {
+      "bytes": 165,
+      "path": "software/bench/Start PTADSP.cmd",
+      "sha256": "62558bfe8cb268684487e5b6918bf0644822b46cfbd2ec971462a32a538b3f91"
+    },
+    {
+      "bytes": 4841,
+      "path": "software/bench/test_bench.py",
+      "sha256": "bd8cd740cf2f545d10742c494c8270193b3f4279d31ba6fb3d432c2339f82251"
+    },
+    {
+      "bytes": 13251,
+      "path": "software/node/collector.py",
+      "sha256": "3c8d73f8bf4317c1ac7220ab5a909811a30d35fb2e8169ffd4a466fd53410ec3"
+    },
+    {
+      "bytes": 379,
+      "path": "software/node/config.example.json",
+      "sha256": "bf44ce7602b067a90e96364c18c75b372041ddd50ff85f16912fc062ddda7e0d"
+    },
+    {
+      "bytes": 1530,
+      "path": "software/node/install.sh",
+      "sha256": "027027662dfc0fed28072768452183a1cdbabc671c439720435b16c7eb163390"
+    },
+    {
+      "bytes": 356,
+      "path": "software/node/ptadsp-node.service",
+      "sha256": "09443780fdd704c9716b1e8b33e2849e22f6adc8285a124a786b976938dec111"
+    },
+    {
+      "bytes": 334,
+      "path": "software/node/requirements.txt",
+      "sha256": "f7db708e91acc7e116ebbd434b44c83095becba914ba512f3243c7088623b12a"
+    },
+    {
+      "bytes": 4467,
+      "path": "software/node/test_collector.py",
+      "sha256": "cc34b8ed3d87a826fc266750295f7dff3f52bd35a0997dcace51fc0381b46cd8"
+    }
+  ],
+  "product": "ptadsp"
+}

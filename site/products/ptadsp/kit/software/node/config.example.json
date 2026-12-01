@@ -1,0 +1,15 @@
+{
+  "device_id": "EG-FARM-T001",
+  "group_id": "EG-GROUP-G001",
+  "calibration_expires": "2027-06-30",
+  "out_dir": "/var/lib/ptadsp",
+  "thermal_source": "mlx90640",
+  "camera": "picamera",
+  "samples_per_minute": 30,
+  "thermal_top_fraction": 0.05,
+  "thermal_delta_c": 1.0,
+  "behavior_mad_k": 3.0,
+  "baseline_minutes": 1440,
+  "baseline_min_minutes": 15,
+  "led_gpio": 17
+}

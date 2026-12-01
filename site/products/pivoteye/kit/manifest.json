@@ -1,0 +1,245 @@
+{
+  "files": [
+    {
+      "bytes": 6928,
+      "path": "BOM.csv",
+      "sha256": "f27cca74a6a58a0470bfb38c34fb2dc86e19706daf6285442beff2198a94692b"
+    },
+    {
+      "bytes": 2688,
+      "path": "docs/cheap-camera.md",
+      "sha256": "aa8fcac9dfde34da0f90b373146dd1d4cde10ae74c9278721cb9f645edd6ac49"
+    },
+    {
+      "bytes": 2046,
+      "path": "docs/hub.md",
+      "sha256": "fe475fd5b8afa09cc2fb830e9385cb09e93436084f11fcc358fae648e3beb768"
+    },
+    {
+      "bytes": 2669,
+      "path": "docs/INSTALL.md",
+      "sha256": "00e86e23cae4666cea7bc1660e7b81245e8eb48fb2ccbe7ddaf96555ee7d8407"
+    },
+    {
+      "bytes": 2562,
+      "path": "docs/labeling-and-training.md",
+      "sha256": "88511a363f08531c97161a9781c5066f714c136d6a984fd9d641fd74ecb953e4"
+    },
+    {
+      "bytes": 1570,
+      "path": "docs/models.md",
+      "sha256": "2fcf29ba1a7663b8adb7ebf48540d84d425fdb5f6ff51ef8971f6cfdc43484b3"
+    },
+    {
+      "bytes": 4696,
+      "path": "docs/smart-unit.md",
+      "sha256": "a2ae1b4d4a65597598da3dc68be837197b8dd5c0760efbbfa36460ae12728cbd"
+    },
+    {
+      "bytes": 4039,
+      "path": "hardware/pod.scad",
+      "sha256": "313cbeb0a81ef329b5cdbbac699ec4b94cc50bf46823fda271aee00371b89c74"
+    },
+    {
+      "bytes": 6947,
+      "path": "README.md",
+      "sha256": "664b7bd56472371decadc6b5e9b3dc6de896e23a94db87c4d14228d949d4886e"
+    },
+    {
+      "bytes": 832,
+      "path": "software/deploy/chrony-hub.conf",
+      "sha256": "36bab0852f77a52c3684229832f4d5dde2b7680781ec4d236c5af167683f3722"
+    },
+    {
+      "bytes": 458,
+      "path": "software/deploy/chrony-node.conf",
+      "sha256": "a366780ffff65106f276ff6a3aad1cf5eb625b871ab1d702618fed8e120f3ce2"
+    },
+    {
+      "bytes": 493,
+      "path": "software/deploy/pivoteye-hub.service",
+      "sha256": "1065f0de5a53d4df2331fcdc2e67d340a608bca8e312c40cc9b17390da5d4ebb"
+    },
+    {
+      "bytes": 315,
+      "path": "software/deploy/pivoteye-node@.service",
+      "sha256": "32e695ae8938ff405262cac14ae8df2e6e9b9f169a27d6922504e548cf995609"
+    },
+    {
+      "bytes": 2721,
+      "path": "software/farm.example.yaml",
+      "sha256": "bbbe01baed494d09417c02b607d5dcdb28218db5bb6f06ca6062c352b1b23cf2"
+    },
+    {
+      "bytes": 0,
+      "path": "software/pivoteye/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2422,
+      "path": "software/pivoteye/config.py",
+      "sha256": "bdd3ba7832f66a4934768ff30d22aa466ee2e3084ff5bed65a6075756f968a86"
+    },
+    {
+      "bytes": 2014,
+      "path": "software/pivoteye/geo.py",
+      "sha256": "84d6cf71ba48e2da79284262d3e20fed1ba9cecf4ecd2966a84bd62359d83afb"
+    },
+    {
+      "bytes": 64,
+      "path": "software/pivoteye/hub/__init__.py",
+      "sha256": "e39974b4895b3375536edd74e7163fe652d5f23da02822f7c4208ba5b8c68e78"
+    },
+    {
+      "bytes": 12594,
+      "path": "software/pivoteye/hub/app.py",
+      "sha256": "f480bbc702db830366c08cb70159e8dbb5550148a2e100828db5f53975e39751"
+    },
+    {
+      "bytes": 1308,
+      "path": "software/pivoteye/hub/blight.py",
+      "sha256": "b580e73b4809523fb5f28ee777a0bc6e012e9c48f642fb6750365f03cff697bd"
+    },
+    {
+      "bytes": 21610,
+      "path": "software/pivoteye/hub/dashboard.py",
+      "sha256": "1cd79b4eb66034b33366c9465ac18bd99cfdcf203301184a9468cde8b97f3058"
+    },
+    {
+      "bytes": 4484,
+      "path": "software/pivoteye/hub/db.py",
+      "sha256": "8e6a670609cc09da027d0516ce6bcbac8d4b2c84fd6cc470f4eca7f4a89ab7c4"
+    },
+    {
+      "bytes": 4896,
+      "path": "software/pivoteye/hub/disease.py",
+      "sha256": "7be245d5acb4b891a10ba664cd43bffe2481a39cfe59753824b1bf519a52726b"
+    },
+    {
+      "bytes": 2309,
+      "path": "software/pivoteye/hub/grid.py",
+      "sha256": "c3ba91a2c35daf040533f29ed181ff2dbfb262542784caee1f5f5cdba5c2b431"
+    },
+    {
+      "bytes": 799,
+      "path": "software/pivoteye/hub/growth.py",
+      "sha256": "d01441607f9001ba9871471231ec7eacbfb14709a3920fb0163aa8fb03d217c6"
+    },
+    {
+      "bytes": 4761,
+      "path": "software/pivoteye/hub/hotspots.py",
+      "sha256": "6b90329b332e3267a88882bf703c78fa03218008334e7b4708817a696cb2f1c3"
+    },
+    {
+      "bytes": 7623,
+      "path": "software/pivoteye/hub/i18n.py",
+      "sha256": "c46bd3a4c51d8057d52b7f514d1838aaf021790747e3d20405ab10d92fa0a820"
+    },
+    {
+      "bytes": 1567,
+      "path": "software/pivoteye/hub/passes.py",
+      "sha256": "942724f043139bfa9a66436e50ad817b67fae2cda8b00b04ce49da6a6231b6bc"
+    },
+    {
+      "bytes": 360,
+      "path": "software/pivoteye/hub/stages.py",
+      "sha256": "475df65c7101e5679950b09f1c451816f8845e5586410d3f29ed186a212bd184"
+    },
+    {
+      "bytes": 9600,
+      "path": "software/pivoteye/hub/static/app.js",
+      "sha256": "d2337ccaf0ddd100e962b977699b0bac1e7a6254af6987b92242bdd42570ad97"
+    },
+    {
+      "bytes": 3895,
+      "path": "software/pivoteye/hub/templates/index.html",
+      "sha256": "5b73d126a346e2b1ab934cafef0f78fd54fae9b93986e18221b170a6aa8a4556"
+    },
+    {
+      "bytes": 1027,
+      "path": "software/pivoteye/hub/traps.py",
+      "sha256": "e37548fb35eb47bf6b329a1af41cb1a6c614c7cd2edd2bf503cd6161f12772c9"
+    },
+    {
+      "bytes": 4457,
+      "path": "software/pivoteye/hub/water.py",
+      "sha256": "f8697bcea42e318ab83b987a8149a4e0a1f093e1705d333ac32e7cd2bda7192e"
+    },
+    {
+      "bytes": 1878,
+      "path": "software/pivoteye/hub/weather_daily.py",
+      "sha256": "1b2bfe71d3b88a073239cec60baea848d72d1326d5737545c192060eefba08c5"
+    },
+    {
+      "bytes": 5786,
+      "path": "software/pivoteye/hub/worker.py",
+      "sha256": "ab6fc5812fbae2ed308c842dd85ecc96670b2f62689d852e1f740d4935ddc190"
+    },
+    {
+      "bytes": 0,
+      "path": "software/pivoteye/node/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 9239,
+      "path": "software/pivoteye/node/agent.py",
+      "sha256": "990f31173826b440389f4af2ca49e7ddcdaa0a358024267983c79a1574078d8d"
+    },
+    {
+      "bytes": 6155,
+      "path": "software/pivoteye/node/hardware.py",
+      "sha256": "c572e8b767ea60a7de42a0fadac5f4d97173c20dce16d3911be3845c2c746bc1"
+    },
+    {
+      "bytes": 1775,
+      "path": "software/pivoteye/node/indices.py",
+      "sha256": "94b6f8fada72e2be439c4ca50fdc7b684c5c4ce135cfe7e639c12f03d3ca8a44"
+    },
+    {
+      "bytes": 6785,
+      "path": "software/pivoteye/node/outbox.py",
+      "sha256": "f11f0aca07fec58accc5e1e5230a4b684bdbf46b6b7b7e4c1659c03c8d6810b1"
+    },
+    {
+      "bytes": 1166,
+      "path": "software/pivoteye/node/trigger.py",
+      "sha256": "31cf27b5d1ee33776c670bc8866a763004ecf52eb19dd8e9ed66d2381c07a140"
+    },
+    {
+      "bytes": 679,
+      "path": "software/pyproject.toml",
+      "sha256": "69695fa57e5e33c4384b26f7fd536b2db7cf2fc8cf5c6bfb85220e2b6e8efd16"
+    },
+    {
+      "bytes": 5158,
+      "path": "software/scripts/export_for_labeling.py",
+      "sha256": "2ef357ec90c756b92ec724ab93c5d35955779a502320e9ba0b8b1dd13825bdbb"
+    },
+    {
+      "bytes": 5802,
+      "path": "software/scripts/fake_season.py",
+      "sha256": "7662693d77b45731e82a5b71d0058c76b3849e199eaf68b4ce6303c925f52b9e"
+    },
+    {
+      "bytes": 553,
+      "path": "software/scripts/heat_log.sh",
+      "sha256": "7327f8d2e2730cad468e66abf0381b73481043cc3f264853c0f89d809d479a81"
+    },
+    {
+      "bytes": 962,
+      "path": "software/scripts/install_hub.sh",
+      "sha256": "f70b9d1e88068eaadc6556c72afa7a6dc2e8501025f663b193da899a8afeb6e9"
+    },
+    {
+      "bytes": 1094,
+      "path": "software/scripts/install_node.sh",
+      "sha256": "35fc7b64342ecd2438e8f9eda6c4da3ae0083ed533664c6d4c04f6bbc278e9c7"
+    },
+    {
+      "bytes": 3576,
+      "path": "software/test_pivoteye.py",
+      "sha256": "84b054ca6b59c6638f072156181c3de52dbecb292188b3ee3fde96ecec7e4fc4"
+    }
+  ],
+  "product": "pivoteye"
+}

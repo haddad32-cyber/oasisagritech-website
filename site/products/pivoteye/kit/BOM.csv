@@ -1,0 +1,50 @@
+variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
+Starter: end tower + 6 cameras,H1,Raspberry Pi 5 (8 GB),"Office hub: database, AI and dashboard",1,75,85,Raspberry Pi approved reseller
+Starter: end tower + 6 cameras,H2,NVMe HAT + 1 TB NVMe SSD,About 15–20 GB of photos per rotation; the dashboard warns below 10 % free,1,75,95,Pimoroni / Raspberry Pi M.2 HAT+ + any 2230/2242 SSD
+Starter: end tower + 6 cameras,H3,27 W USB-C supply + active cooler,Official Pi 5 supply and cooler,1,15,20,Raspberry Pi approved reseller
+Starter: end tower + 6 cameras,H4,Small UPS for the hub,UPS HAT with 18650 cells or a mini 12 V DC UPS; clean shutdown on power cuts,1,30,50,Waveshare UPS HAT / local
+Starter: end tower + 6 cameras,S1,Raspberry Pi 5 (4 GB),End-tower smart unit,1,55,65,Raspberry Pi approved reseller
+Starter: end tower + 6 cameras,S2,NVMe base + 128 GB SSD,No microSD on the pivot: they fail in the heat,1,30,40,Pimoroni NVMe Base / local
+Starter: end tower + 6 cameras,S3,Camera Module 3 Wide,Colour camera on CAM 0,1,33,38,Raspberry Pi approved reseller
+Starter: end tower + 6 cameras,S4,Camera Module 3 Wide NoIR + 720 nm IR-pass filter,Near-infrared camera on CAM 1 for the vigour index,1,40,50,Raspberry Pi approved reseller + any optics shop
+Starter: end tower + 6 cameras,S5,FLIR Lepton 3.5 + breakout board v2,"Radiometric 160×120, under 9 Hz; confirm Egyptian import clearance before ordering",1,210,260,GroupGets / Digi-Key / Mouser
+Starter: end tower + 6 cameras,S6,SHT45 temperature and humidity breakout,"I²C, in a shaded radiation shield",1,12,18,Adafruit 5665 / Sensirion distributors
+Starter: end tower + 6 cameras,S7,GPS module with UART,u-blox NEO-M8N class; end tower only,1,12,20,Any electronics supplier
+Starter: end tower + 6 cameras,S8,50 W 12 V solar panel,About 100 Wh/day load; covers dusty days,1,40,55,Local solar supplier
+Starter: end tower + 6 cameras,S9,LiFePO4 battery 12 V 20 Ah,Heat-tolerant chemistry,1,80,110,Local solar supplier
+Starter: end tower + 6 cameras,S10,Charge controller 10 A + 12→5 V 5 A buck converter,LiFePO4 profile with low-voltage disconnect; Pi 5 wants 5 V 5 A,1,25,40,Local solar / electronics supplier
+Starter: end tower + 6 cameras,S11,Smart pod enclosure,"pod.scad (part=""smart""), or an IP65 white box + sun hood; hydrophobic window",1,35,55,Print in ASA/PETG or local electrical supplier
+Starter: end tower + 6 cameras,C1,Raspberry Pi Zero 2 W,Cheap camera unit,6,15,18,Raspberry Pi approved reseller
+Starter: end tower + 6 cameras,C2,5 MP wide camera (OV5647 120–160°) + Zero cable,About 4–5 mm per pixel from 5–6 m,6,10,15,Arducam / any supplier
+Starter: end tower + 6 cameras,C3,32 GB high-endurance microSD,Dashcam grade,6,9,13,SanDisk High Endurance / Samsung PRO Endurance
+Starter: end tower + 6 cameras,C4,10 W solar panel + 12 V 7 Ah LiFePO4 + controller + 5 V buck,About 24 Wh/day load,6,48,65,Local solar supplier
+Starter: end tower + 6 cameras,C5,Cheap pod enclosure,"pod.scad (part=""cheap""), clear window, sun hood",6,12,20,Print in ASA/PETG or local electrical supplier
+Starter: end tower + 6 cameras,M1,Mounting arm and U-bolts,Holds each pod 1.5–2 m ahead of the drop hoses,7,15,25,Local metal workshop
+Starter: end tower + 6 cameras,N1,Outdoor 2.4 GHz Wi-Fi access point,Pivot centre + end tower; confirm NTRA type approval,2,50,90,Ubiquiti / TP-Link Omada / MikroTik
+Starter: end tower + 6 cameras,W1,Ecowitt weather station + gateway,GW1100 or GW2000 + WS90 or WS69; uploads to the hub every minute,1,150,220,Ecowitt / local reseller
+Starter: end tower + 6 cameras,W2,Ecowitt WH51 soil-moisture probe,Reports through the same gateway,2,20,30,Ecowitt / local reseller
+Full 450 m pivot,H1,Raspberry Pi 5 (8 GB),"Office hub: database, AI and dashboard",1,75,85,Raspberry Pi approved reseller
+Full 450 m pivot,H2,NVMe HAT + 1 TB NVMe SSD,About 15–20 GB of photos per rotation; the dashboard warns below 10 % free,1,75,95,Pimoroni / Raspberry Pi M.2 HAT+ + any 2230/2242 SSD
+Full 450 m pivot,H3,27 W USB-C supply + active cooler,Official Pi 5 supply and cooler,1,15,20,Raspberry Pi approved reseller
+Full 450 m pivot,H4,Small UPS for the hub,UPS HAT with 18650 cells or a mini 12 V DC UPS,1,30,50,Waveshare UPS HAT / local
+Full 450 m pivot,S1,Raspberry Pi 5 (4 GB),Smart units at about 100 m and 250 m and the end tower,3,55,65,Raspberry Pi approved reseller
+Full 450 m pivot,S2,NVMe base + 128 GB SSD,No microSD on the pivot,3,30,40,Pimoroni NVMe Base / local
+Full 450 m pivot,S3,Camera Module 3 Wide,Colour camera on CAM 0,3,33,38,Raspberry Pi approved reseller
+Full 450 m pivot,S4,Camera Module 3 Wide NoIR + 720 nm IR-pass filter,Near-infrared camera on CAM 1,3,40,50,Raspberry Pi approved reseller + any optics shop
+Full 450 m pivot,S5,FLIR Lepton 3.5 + breakout board v2,"Radiometric 160×120, under 9 Hz; confirm import clearance",3,210,260,GroupGets / Digi-Key / Mouser
+Full 450 m pivot,S6,SHT45 temperature and humidity breakout,"I²C, shaded radiation shield",3,12,18,Adafruit 5665 / Sensirion distributors
+Full 450 m pivot,S7,GPS module with UART,End tower only,1,12,20,Any electronics supplier
+Full 450 m pivot,S8,50 W 12 V solar panel,One per smart unit,3,40,55,Local solar supplier
+Full 450 m pivot,S9,LiFePO4 battery 12 V 20 Ah,One per smart unit,3,80,110,Local solar supplier
+Full 450 m pivot,S10,Charge controller 10 A + 12→5 V 5 A buck converter,One per smart unit,3,25,40,Local solar / electronics supplier
+Full 450 m pivot,S11,Smart pod enclosure,"pod.scad (part=""smart"") or IP65 box + hood",3,35,55,Print in ASA/PETG or local electrical supplier
+Full 450 m pivot,C1,Raspberry Pi Zero 2 W,"One every ~12 m along the pivot, plus 3 trap cameras",38,15,18,Raspberry Pi approved reseller
+Full 450 m pivot,C2,5 MP wide camera (OV5647 120–160°) + Zero cable,About 4–5 mm per pixel from 5–6 m,38,10,15,Arducam / any supplier
+Full 450 m pivot,C3,32 GB high-endurance microSD,Dashcam grade,38,9,13,SanDisk High Endurance / Samsung PRO Endurance
+Full 450 m pivot,C4,10 W solar panel + 12 V 7 Ah LiFePO4 + controller + 5 V buck,About 24 Wh/day load,38,48,65,Local solar supplier
+Full 450 m pivot,C5,Cheap pod enclosure,"pod.scad (part=""cheap""), clear window, sun hood",38,12,20,Print in ASA/PETG or local electrical supplier
+Full 450 m pivot,T1,Yellow sticky cards + tuber-moth pheromone lures,Season supply for 3 traps; change cards weekly,1,30,50,Local agricultural supplier
+Full 450 m pivot,M1,Mounting arms and U-bolts,Pivot pods; trap cameras go on fence posts,38,15,25,Local metal workshop
+Full 450 m pivot,N1,Outdoor 2.4 GHz Wi-Fi access point,Pivot centre + one per smart unit; confirm NTRA type approval,4,50,90,Ubiquiti / TP-Link Omada / MikroTik
+Full 450 m pivot,W1,Ecowitt weather station + gateway,GW1100 or GW2000 + WS90 or WS69,1,150,220,Ecowitt / local reseller
+Full 450 m pivot,W2,Ecowitt WH51 soil-moisture probe,Inner and outer half of the circle,2,20,30,Ecowitt / local reseller

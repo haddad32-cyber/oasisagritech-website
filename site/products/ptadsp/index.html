@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTADSP v13 · Livestock group surveillance · Oasis Agritech</title>
+<meta name="description" content="A barn node that flags livestock groups for veterinary review when thermal and behaviour signals agree for 45 minutes. Try the replay lab and download the build kit.">
+<link rel="canonical" href="https://oasisagritech.org/products/ptadsp/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oasis Agritech">
+<meta property="og:title" content="PTADSP v13 · Livestock group surveillance · Oasis Agritech">
+<meta property="og:description" content="A barn node that flags livestock groups for veterinary review when thermal and behaviour signals agree for 45 minutes. Try the replay lab and download the build kit.">
+<meta property="og:url" content="https://oasisagritech.org/products/ptadsp/">
+<meta property="og:image" content="https://oasisagritech.org/assets/img/og-ptadsp.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Concept rendering of the PTADSP sensor node mounted on a barn post">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15122e">
+<link rel="icon" href="/assets/img/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;500;600&family=Unbounded:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="./node3d.js"></script>
+<script type="module" src="./lab.js"></script>
+<script type="module">
+  import { renderBom, renderFiles } from "/assets/js/kit.js";
+  renderBom("./kit/", document.getElementById("bom"), { variantSelect: document.getElementById("variant"), noteEl: document.getElementById("variant-note"),
+    notes: {"Software test bench": "<strong>For building and testing the software only. Not for surveillance.</strong>The 32×24-pixel MLX90640 is accurate to roughly ±1–2 °C and too coarse to see a group's temperature rise from 3–4 m. Use it to run the whole pipeline in a workshop before buying field hardware.", "Field node (pilot spec)": "<strong>The configuration specified for the Egypt pilot.</strong>About $4,450–8,350 for the first node; the blackbody calibrator ($950–3,800) is bought once per site, so each further node is about $3,500–4,550. Even this hardware does not detect disease on its own: it still needs the governed model and the five- and fifteen-node validation pilot."} });
+  renderFiles("./kit/", document.getElementById("files"));
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-head">
+  <a class="brand" href="/"><img class="brand-mark" src="/assets/img/mark.svg" alt="">Oasis Agritech</a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#products">Products</a>
+    <a href="/products/ptadsp/" aria-current="page">PTADSP</a>
+    <a class="optional" href="/products/fish/">Fish</a>
+    <a class="optional" href="/products/chicken/">Poultry</a>
+    <a class="optional" href="/products/pivoteye/">PivotEye</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="p-hero">
+    <div>
+      <p class="stage" style="--dot:#f6a43a">Software bench · hardware kit ready</p>
+      <h1>PTADSP v13</h1>
+      <p class="lede">A barn-mounted node watches a pen through a thermal camera and a depth camera. It raises an advisory for a veterinarian only when heat and behaviour change together for 45 unbroken minutes.</p>
+      <p class="muted">Precision Transboundary Animal Disease Surveillance Platform. Group-level only: no animal is identified and no diagnosis is made.</p>
+      <p class="muted">A field node costs about <strong>$4,450–8,350</strong> in parts, most of it the radiometric thermal camera and calibration source. A <strong>$220–275 software test bench</strong> lets you develop and test everything first.</p>
+      <div class="actions">
+        <a class="btn btn-heat" href="#lab">Try the replay lab</a>
+        <a class="btn" href="/downloads/ptadsp-kit.zip" download>Download build kit (.zip)</a>
+      </div>
+    </div>
+    <div class="viewer" id="viewer" role="group" aria-label="Interactive 3D model of the PTADSP node. Drag to rotate, scroll to zoom.">
+      <span class="hint">Drag to turn · tap the rings</span>
+    </div>
+  </section>
+
+  <nav class="subnav" aria-label="On this page">
+    <div class="wrap">
+      <a href="#lab">Replay lab</a><a href="#rules">How it decides</a><a href="#build">Build kit</a><a href="#wiring">Wiring</a><a href="#software">Software</a><a href="#pilot">Field pilot</a><a href="#limits">Limits</a>
+    </div>
+  </nav>
+
+  <section class="section wrap" id="lab" aria-labelledby="lab-title">
+    <div class="lab">
+      <div>
+        <h2 id="lab-title">Replay a pen hour.</h2>
+        <p class="muted">Each scenario is one hour of group observations, one row per minute. Move the clock to see what the node knew at that minute. The rules are the same code that runs on the device.</p>
+        <p class="muted small">Amber means a channel is flagging. Magenta is a device fault. A dashed cell is a minute that never arrived.</p>
+      </div>
+      <div class="console">
+        <div class="controls">
+          <label class="field">Scenario<select id="scenario"></select></label>
+          <label class="field">Replay time <output id="clock">00:45</output><input id="minute" type="range" min="0" max="60" value="45" aria-label="Replay time in minutes"></label>
+        </div>
+        <div class="tracks" id="tracks"></div>
+        <div class="ends"><span>00:00</span><span>01:00 UTC</span></div>
+        <dl class="readout">
+          <div><dt>Persistence clock</dt><dd id="r-clock">0</dd></div>
+          <div><dt>Pen climate</dt><dd id="r-env">–</dd></div>
+          <div><dt>Maintenance notices</dt><dd id="r-notices">0</dd></div>
+        </dl>
+        <div class="verdict" id="verdict" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="lab" style="margin-top:3.5rem">
+      <div>
+        <h3>Run your own file</h3>
+        <p class="muted">Choose a group observation CSV in the bench format. It is processed in this browser and never uploaded. Start from <a href="./kit/software/bench/sample.csv" download>sample.csv</a>.</p>
+      </div>
+      <div class="console">
+        <label class="field">Observation CSV<input type="file" id="csv" accept=".csv,text/csv"></label>
+        <div id="csv-result"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="rules" aria-labelledby="rules-title">
+    <div class="section-head"><h2 id="rules-title">How it decides</h2></div>
+    <ol class="steps">
+      <li><div><h3>Check the device</h3><p>A minute counts only when the sensor reports healthy and calibration is in date. Otherwise the node logs a maintenance notice and the clock resets.</p></div></li>
+      <li><div><h3>Require agreement</h3><p>The thermal channel and the behaviour channel must both flag the group in the same minute. Either alone resets the clock.</p></div></li>
+      <li><div><h3>Wait 45 real minutes</h3><p>Minutes must be consecutive. A missing minute counts as a break, so a dropped connection can never manufacture an advisory.</p></div></li>
+      <li><div><h3>Account for heat</h3><p>If the pen is above 30 °C and 70 % humidity when the clock reaches 45, the advisory is INFO instead of HIGH.</p></div></li>
+      <li><div><h3>Hand it to a person</h3><p>Each advisory gets a unique ID, the code hash and the climate reading. A veterinarian records the review; the original severity is never edited.</p></div></li>
+    </ol>
+  </section>
+
+  <section class="section wrap" id="build" aria-labelledby="build-title">
+    <div class="section-head">
+      <h2 id="build-title">Build kit</h2>
+      <p>Two versions share the same software. The software test bench uses low-cost sensors to develop and test in a workshop; it cannot do the surveillance job. The field node uses the instruments specified for the Egypt pilot.</p>
+    </div>
+    <div class="controls"><label class="field">Kit version<select id="variant"></select></label></div>
+    <div class="verdict" id="variant-note" hidden style="margin:0 0 1.5rem"></div>
+    <div class="table-scroll"><table class="data" id="bom"></table></div>
+    <p class="muted small" style="margin-top:1rem">Prices are 2026 reseller listings and estimates for planning, excluding shipping and import duty. Confirm with the supplier before ordering. Import duty to Egypt is not included.</p>
+
+    <div class="two-col" style="margin-top:4rem">
+      <div>
+        <h3 style="margin-bottom:1rem">Assembly</h3>
+        <ol class="steps">
+          <li><div><h3>Print the enclosure parts</h3><p>Export <code>enclosure.scad</code> to STL. Print the sensor plate and louvred shield in ASA or PETG at 0.2 mm; PLA warps in a barn.</p></div></li>
+          <li><div><h3>Fit the window and cameras</h3><p>Seat the germanium window (field node) or the MLX90640 board (test bench) in the upper aperture. Mount the depth or Pi camera in the lower slot.</p></div></li>
+          <li><div><h3>Wire the sensors</h3><p>Daisy-chain the I²C sensors with STEMMA QT cables. Follow the wiring table below.</p></div></li>
+          <li><div><h3>Install the software</h3><p>Flash Raspberry Pi OS Bookworm 64-bit, run <code>install.sh</code>, then edit <code>config.json</code> with your device and group IDs.</p></div></li>
+          <li><div><h3>Bench test</h3><p>Run <code>python3 test_collector.py</code> and <code>python3 test_bench.py</code>, then let the node log one hour and replay it in the lab above.</p></div></li>
+          <li><div><h3>Mount and aim</h3><p>Mount 3–4 m above the pen, tilted 25° down, under the sun hood. Record the height, angle and covered area in the site log.</p></div></li>
+        </ol>
+      </div>
+      <div>
+        <h3 style="margin-bottom:1rem">Kit files</h3>
+        <ul class="files" id="files"><li>Loading file list</li></ul>
+        <div class="actions"><a class="btn btn-heat" href="/downloads/ptadsp-kit.zip" download>Download all (.zip)</a><a class="btn" href="./kit/README.md">Read the manual</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="wiring" aria-labelledby="wiring-title">
+    <div class="section-head"><h2 id="wiring-title">Wiring</h2><p>Software test bench shown. In the field kit the Boson+ and OAK-D Pro connect over USB 3 and the MLX90640 is omitted.</p></div>
+    <div class="wiring">
+      <svg viewBox="0 0 900 360" role="img" aria-label="Wiring diagram: Raspberry Pi 5 connected by I2C to an MLX90640 and SHT45, by ribbon cable to Camera Module 3, and to a status LED on GPIO 17.">
+        <defs><linearGradient id="wg" x1="0" x2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset=".5" stop-color="#e2457e"/><stop offset="1" stop-color="#f6a43a"/></linearGradient></defs>
+        <rect x="330" y="90" width="240" height="180" rx="14" fill="#211c45" stroke="url(#wg)" stroke-width="2"/>
+        <text x="450" y="170" text-anchor="middle">Raspberry Pi 5</text>
+        <text x="450" y="190" text-anchor="middle" class="sub">40-pin header · CAM0 · USB 3</text>
+        <rect x="40" y="40" width="200" height="74" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="140" y="72" text-anchor="middle">MLX90640 thermal</text><text x="140" y="92" text-anchor="middle" class="sub">I²C 0x33 · 32×24 px</text>
+        <rect x="40" y="150" width="200" height="74" rx="10" fill="#2b2559" stroke="#f6a43a"/>
+        <text x="140" y="182" text-anchor="middle">SHT45 climate</text><text x="140" y="202" text-anchor="middle" class="sub">I²C 0x44</text>
+        <rect x="660" y="40" width="200" height="74" rx="10" fill="#2b2559" stroke="#5fd4cf"/>
+        <text x="760" y="72" text-anchor="middle">Camera Module 3 Wide</text><text x="760" y="92" text-anchor="middle" class="sub">22-to-15 pin ribbon · CAM0</text>
+        <rect x="660" y="230" width="200" height="74" rx="10" fill="#2b2559" stroke="#e2457e"/>
+        <text x="760" y="262" text-anchor="middle">Status LED + 330 Ω</text><text x="760" y="282" text-anchor="middle" class="sub">GPIO 17 (pin 11) → GND (pin 9)</text>
+        <path d="M240 77 H290 V150 H330" fill="none" stroke="#f6a43a" stroke-width="2"/>
+        <path d="M240 187 H290" fill="none" stroke="#f6a43a" stroke-width="2"/>
+        <text x="250" y="140" class="sub">STEMMA QT chain</text>
+        <text x="250" y="250" class="sub">3V3 pin 1 · SDA pin 3</text>
+        <text x="250" y="266" class="sub">SCL pin 5 · GND pin 6</text>
+        <path d="M570 130 H620 V77 H660" fill="none" stroke="#5fd4cf" stroke-width="2"/>
+        <path d="M570 240 H620 V267 H660" fill="none" stroke="#e2457e" stroke-width="2"/>
+        <rect x="330" y="300" width="240" height="44" rx="10" fill="none" stroke="#b9b0c9" stroke-dasharray="4 4"/>
+        <text x="450" y="327" text-anchor="middle" class="sub">27 W USB-C supply or PoE+ HAT</text>
+        <path d="M450 270 V300" stroke="#b9b0c9" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="table-scroll" style="margin-top:1.5rem">
+      <table class="data">
+        <thead><tr><th>From</th><th>Pin</th><th>To</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Pi 5 3V3</td><td>1</td><td>MLX90640 VIN, SHT45 VIN</td><td>Via STEMMA QT red wire</td></tr>
+          <tr><td>Pi 5 GPIO 2 / SDA</td><td>3</td><td>MLX90640 SDA → SHT45 SDA</td><td>Set I²C to 400 kHz in <code>config.txt</code></td></tr>
+          <tr><td>Pi 5 GPIO 3 / SCL</td><td>5</td><td>MLX90640 SCL → SHT45 SCL</td><td>Keep the chain under 1 m</td></tr>
+          <tr><td>Pi 5 GND</td><td>6</td><td>Sensor GND</td><td>Common ground</td></tr>
+          <tr><td>Pi 5 GPIO 17</td><td>11</td><td>LED anode via 330 Ω</td><td>Cathode to GND pin 9</td></tr>
+          <tr><td>Pi 5 CAM0</td><td>22-pin</td><td>Camera Module 3 Wide</td><td>Use the 200 mm Pi 5 adapter cable</td></tr>
+          <tr><td>Pi 5 USB 3 (field)</td><td>blue</td><td>Boson+ USB board, OAK-D Pro</td><td>Use the OAK-D Y-cable if the Pi reports under-voltage</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section wrap" id="software" aria-labelledby="software-title">
+    <div class="two-col">
+      <div>
+        <h2 id="software-title">Software</h2>
+        <p class="muted">The node writes one row per minute in the bench format. The same file replays in the Python bench and in the lab on this page, so you can check a day's recording before anything goes live.</p>
+        <p class="muted">The thermal and behaviour flags in this kit come from simple, documented heuristics. Replace them with the governed model when it is released; the advisory rules stay the same.</p>
+      </div>
+      <div>
+<pre><code># on the Raspberry Pi
+unzip ptadsp-kit.zip &amp;&amp; cd ptadsp-kit/software/node
+sudo ./install.sh            # enables I²C, installs packages, adds the service
+nano config.json             # device_id, group_id, calibration date
+sudo systemctl start ptadsp-node
+tail -f /var/lib/ptadsp/observations-*.csv
+
+# on any computer: replay a day in the desktop bench
+cd ../bench
+python3 ptadsp.py            # Import CSV → choose the node's file
+python3 test_bench.py        # 7 automated checks</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="pilot" aria-labelledby="pilot-title">
+    <div class="two-col">
+      <div>
+        <h2 id="pilot-title">Field pilot in Egypt</h2>
+        <p class="muted">Each stage produces evidence a site lead and a veterinarian can review before deciding to continue.</p>
+        <ol class="steps">
+          <li><div><h3>Bench acceptance</h3><p>Check calibration against a reference target (±0.5 °C), clock accuracy, coverage and audit output with synthetic replays.</p></div></li>
+          <li><div><h3>Five-node reliability pilot</h3><p>With farm agreement, collect passive group observations. Record lost minutes, power cuts, drift and service time per node.</p></div></li>
+          <li><div><h3>Fifteen-node validation</h3><p>Compare time-stamped advisories with independent veterinary observations. Report uncertainty, false advisories and usable hours.</p></div></li>
+        </ol>
+      </div>
+      <figure style="margin:0">
+        <img src="./node.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Concept rendering of a sealed barn-mounted sensor enclosure" style="border-radius:22px;border:1px solid var(--line);height:auto">
+        <figcaption class="muted small" style="margin-top:.6rem">Concept rendering of the field node.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section wrap" id="limits" aria-labelledby="limits-title">
+    <div class="two-col">
+      <div><h2 id="limits-title">What it cannot tell you</h2></div>
+      <ul class="limits">
+        <li>An advisory means a group changed in a sustained way. It is not a diagnosis and does not establish disease likelihood.</li>
+        <li>The bench thresholds are engineering placeholders. Biological thresholds need labelled reference data and veterinary adjudication.</li>
+        <li>The local SQLite store is for testing. It is not an immutable audit record.</li>
+        <li>No external notification is sent. Live alerting needs encryption, signed releases and reviewer authorization first.</li>
+      </ul>
+    </div>
+    <div class="actions"><a class="btn" href="https://github.com/haddad32-cyber/ptadsp-observation-tools">Contribute on GitHub</a></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span><strong>Oasis Agritech · PTADSP v13</strong><br>Software prototype. Physical field validation pending.</span>
+    <span><a href="/">All products</a></span>
+  </div>
+</footer>
+</body>
+</html>

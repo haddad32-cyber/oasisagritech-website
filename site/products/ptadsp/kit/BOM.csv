@@ -1,0 +1,28 @@
+variant,ref,part,spec,qty,unit_usd_low,unit_usd_high,source
+Software test bench,U1,Raspberry Pi 5 (4 GB),"Quad Cortex-A76, 40-pin header, CAM0/CAM1, 2× USB 3",1,60,70,"Raspberry Pi approved reseller (e.g. RS, Farnell, Pimoroni)"
+Software test bench,U2,MLX90640 thermal camera breakout,"Adafruit 4407 (55° FOV) or 4469 (110° FOV); 32×24 px, I²C 0x33, -40–300 °C",1,70,80,Adafruit / DigiKey / Mouser
+Software test bench,U3,Raspberry Pi Camera Module 3 Wide,"12 MP IMX708, 120° diagonal FOV, autofocus",1,35,40,Raspberry Pi approved reseller
+Software test bench,U4,SHT45 temperature and humidity breakout,"Adafruit 5665; ±0.1 °C, ±1.0 %RH, I²C 0x44, STEMMA QT",1,12,15,Adafruit / DigiKey
+Software test bench,W1,Pi 5 camera cable 200 mm,22-pin to 15-pin FFC,1,2,4,Raspberry Pi approved reseller
+Software test bench,W2,STEMMA QT / Qwiic cable 100 mm,"4-pin JST-SH, plus one STEMMA QT to female header cable for the Pi",3,1,2,Adafruit 4210 / 4397
+Software test bench,PS1,Raspberry Pi 27 W USB-C power supply,"5.1 V 5 A, PD",1,12,14,Raspberry Pi approved reseller
+Software test bench,M1,microSD card 64 GB high endurance,"A2, rated for continuous writes",1,12,18,SanDisk High Endurance or Samsung PRO Endurance
+Software test bench,D1,5 mm LED (cyan) + 330 Ω resistor,Status indicator on GPIO 17,1,0.3,0.6,Any electronics supplier
+Software test bench,E1,Printed enclosure set,"enclosure.scad: shell, lid, sensor plate, louvred shield; ASA or PETG ≈ 260 g",1,8,15,Print in-house or local print service
+Software test bench,E2,M2.5 brass standoffs and screws,"M2.5 × 6 mm standoffs, M2.5 × 6 mm screws, M3 heat-set inserts ×8",1,6,10,Any hardware supplier
+Field node (pilot spec),U1,Raspberry Pi 5 (8 GB),"Edge computer, Raspberry Pi OS Bookworm 64-bit",1,80,95,Raspberry Pi approved reseller
+Field node (pilot spec),U2,Teledyne FLIR Boson+ 320 radiometric,"320×256 LWIR, 50° HFOV 4.5 mm lens, radiometric; Professional (<30 mK) to Industrial (<20 mK) grade",1,2770,3310,"OEM Cameras / GroupGets / FLIR Cameras (2026 listings); export licence may apply"
+Field node (pilot spec),U2a,Boson USB/VPC accessory board,USB-C video and control interface for Boson+,1,100,250,Same reseller as the core (confirm price)
+Field node (pilot spec),U3,Luxonis OAK-D Pro,"Stereo depth + IR dot projector + IR flood, USB 3, on-device Myriad X",1,300,400,Luxonis store
+Field node (pilot spec),U4,SHT45 temperature and humidity breakout,Adafruit 5665 inside the louvred radiation shield,1,12,15,Adafruit / DigiKey
+Field node (pilot spec),OP1,Germanium window AR-coated 8–12 µm,"Ø25 mm × 2 mm, both sides AR; seals the thermal aperture",1,90,200,Edmund Optics / Thorlabs / Umicore distributor
+Field node (pilot spec),PS1,PoE+ HAT for Raspberry Pi 5,802.3at 25 W; one cable for power and data,1,25,40,Waveshare PoE HAT (F) or equivalent
+Field node (pilot spec),PS2,PoE+ injector or switch port,"802.3at, outdoor rated if outside the barn office",1,25,60,TP-Link / Ubiquiti
+Field node (pilot spec),M1,NVMe SSD 256 GB + Pi 5 M.2 HAT+,"Replaces microSD for 24/7 logging",1,35,55,Raspberry Pi M.2 HAT+ with any 2230/2242 SSD
+Field node (pilot spec),RTC,Pi 5 RTC backup battery,ML-2020 rechargeable cell with JST connector; keeps time through power cuts,1,5,6,Raspberry Pi approved reseller
+Field node (pilot spec),E1,IP66 polycarbonate enclosure ≈ 200×150×100 mm,"Clear or grey lid; Hammond PCJ / Fibox ARCA class or equivalent",1,25,45,Hammond / Fibox / local electrical supplier
+Field node (pilot spec),E2,IP68 cable glands M16 / M20,Nylon; one for PoE cable and one spare,2,1,3,Any electrical supplier
+Field node (pilot spec),E3,Printed sensor plate + louvred shield + sun hood,"enclosure.scad parts in ASA (UV stable)",1,10,20,Print in-house
+Field node (pilot spec),E4,Stainless pole bracket + hose clamps,"Fits 40–60 mm pole or barn beam, adjustable tilt",1,15,30,Local hardware supplier
+Field node (pilot spec),E5,Silica gel desiccant 10 g + breather vent,Prevents condensation on the germanium window,1,3,8,Any supplier (vent: Gore PolyVent or equivalent)
+Field node (pilot spec),CAL,Portable blackbody calibrator covering 35–40 °C,"Traceable certificate; ±0.5 °C acceptance check. One per site, shared by all nodes; renting is an option",1,950,3800,"Wahl / CEM / Omega (2026 listings); confirm the range covers 35 °C"
