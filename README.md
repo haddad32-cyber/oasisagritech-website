@@ -11,6 +11,8 @@ Shared website section for independent research projects.
 
 - [Kid Call: newborn goat voice recognition](https://github.com/haddad32-cyber/oasis-kid-call) ([live page](https://oasisagritech.org/products/kid-call/))
 
+- [Camel Curd Optics: measuring camel-milk curd response](https://github.com/haddad32-cyber/oasis-camel-curd-optics) ([product page](https://oasisagritech.org/products/camel-curd-optics/))
+
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
 ## License
