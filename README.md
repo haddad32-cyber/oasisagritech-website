@@ -9,6 +9,8 @@ Shared website section for independent research projects.
 
 - [Wool Ridge: sheep-wool planting strips for drip-irrigated potato ridges](https://github.com/haddad32-cyber/oasis-wool-ridge) ([live page](https://oasisagritech.org/products/wool-ridge/))
 
+- [Kid Call: newborn goat voice recognition](https://github.com/haddad32-cyber/oasis-kid-call) ([live page](https://oasisagritech.org/products/kid-call/))
+
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
 ## License
