@@ -17,6 +17,8 @@ Shared website section for independent research projects.
 
 - [AquaGreen: duckweed coverage and harvest-weight study](https://github.com/haddad32-cyber/oasis-aquagreen) ([project page](https://oasisagritech.org/products/aquagreen/))
 
+- [RumenMic: livestock acoustic observation lab](https://github.com/haddad32-cyber/oasis-rumenmic) ([live explorer](https://oasisagritech.org/products/rumenmic/))
+
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
 ## License
