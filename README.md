@@ -19,6 +19,8 @@ Shared website section for independent research projects.
 
 - [RumenMic: livestock acoustic observation lab](https://github.com/haddad32-cyber/oasis-rumenmic) ([live explorer](https://oasisagritech.org/products/rumenmic/))
 
+- [BSF-Pulse: black soldier fly bin monitor](https://github.com/haddad32-cyber/oasis-bsf-pulse) ([single-bin lab and kit](https://oasisagritech.org/products/bsf-pulse/))
+
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
 ## License
