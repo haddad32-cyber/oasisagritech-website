@@ -21,6 +21,8 @@ Shared website section for independent research projects.
 
 - [BSF-Pulse: black soldier fly bin monitor](https://github.com/haddad32-cyber/oasis-bsf-pulse) ([single-bin lab and kit](https://oasisagritech.org/products/bsf-pulse/))
 
+- [SpectraFeed — Egyptian forage moisture study](https://github.com/haddad32-cyber/oasis-spectrafeed) ([spectrum viewer and build kit](https://oasisagritech.org/products/spectrafeed/))
+
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
 ## License
