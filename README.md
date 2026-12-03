@@ -13,6 +13,8 @@ Shared website section for independent research projects.
 
 - [Camel Curd Optics: measuring camel-milk curd response](https://github.com/haddad32-cyber/oasis-camel-curd-optics) ([product page](https://oasisagritech.org/products/camel-curd-optics/))
 
+- [SalinityEye: irrigation-water EC and temperature](https://github.com/haddad32-cyber/oasis-salinityeye) ([build options](https://oasisagritech.org/products/salinityeye/#build))
+
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
 ## License
