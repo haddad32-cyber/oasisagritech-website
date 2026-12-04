@@ -34,3 +34,5 @@ MIT, see [LICENSE](LICENSE).
 Read the [four proposed field trials](https://oasisagritech.org/studies/validation/) for SalinityEye, BSF-Pulse, Wool Ridge and Drumline. The [portfolio plan](field-design/portfolio-plan.html) covers the next steps for all 14 instruments. Open the HTML file in a browser to read it.
 
 The [website presentation source](field-design/) contains the Cloudflare Worker, styles and validation page used on the catalog and research library.
+
+The [new product concepts](https://oasisagritech.org/studies/#product-concepts) cover a brackish-water bench kit, an aquatic biomass tray, a silage and compost core logger, a hive acoustic and weight node, and a cold-chain crate logger. Each entry includes its proposed first trial.

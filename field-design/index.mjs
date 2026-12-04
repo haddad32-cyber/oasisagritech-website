@@ -3,6 +3,7 @@ import library from "./library.css";
 import drum from "./drum.css";
 import viewer from "./viewer.css";
 import validation from "./validation.html";
+import concepts from "./concepts.html";
 
 const styles = {
   "/assets/css/chrome.css": ["CATALOG", chrome],
@@ -31,7 +32,14 @@ export default {
     if(request.method==="HEAD")return new Response(null,{headers,status:res.status});
     if(style)return new Response((await res.text())+"\n"+style[1],{headers});
     const html=new Response(res.body,{headers,status:res.status});
-    if(path==="/studies/")return new HTMLRewriter().on("main nav",{element(e){e.prepend('<a href="/studies/validation/">Field validation protocols</a>',{html:true})}}).transform(html);
+    if (path === "/studies/") {
+      return new HTMLRewriter().on("main nav", {
+        element(nav) {
+          nav.prepend('<a href="#product-concepts">New product concepts</a><a href="/studies/validation/">Field validation protocols</a>', {html: true});
+          nav.after(concepts, {html: true});
+        }
+      }).transform(html);
+    }
     return new HTMLRewriter().on("style",{element(e){e.append(viewer,{html:true})}}).on("main small",{element(e){e.setInnerContent('<a href="/products/spectrafeed/">SpectraFeed</a> / Spectrum viewer',{html:true})}}).transform(html);
   }
 };
