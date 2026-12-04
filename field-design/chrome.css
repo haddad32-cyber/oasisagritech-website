@@ -6,13 +6,17 @@
   .oa-foot { background:linear-gradient(130deg,#1b1733,#100e24); }
   @media(max-width:720px) {
     header.oa-head { flex-wrap:wrap; height:auto; min-height:58px; padding-block:.55rem; gap:.35rem 1rem; position:relative; }
-    .oa-head .oa-nav { flex-wrap:wrap; max-width:100%; gap:.2rem .9rem; }
+    .oa-head .oa-nav { flex-wrap:nowrap; width:100%; max-width:100%; overflow-x:auto; scrollbar-width:none; gap:.95rem; font-size:.92rem; }
+    .oa-head .oa-nav::-webkit-scrollbar { display:none; }
     .oa-subnav,.oa-head ~ main .subnav { top:0; }
     .oa-foot-in > div { min-width:0; overflow-wrap:anywhere; }
     body:has(.oa-head) main { min-width:0; }
     .sheet { min-width:0; max-width:100%; overflow-x:auto; }
     .sheet .fields { grid-template-columns:minmax(0,1fr); }
     .sheet .field { min-width:0; overflow-wrap:anywhere; }
+  }
+  @media(max-width:480px) {
+    .oa-head .oa-nav a[href="/#kits"] { display:none; }
   }
 }
 @media screen and (max-width:720px) {
