@@ -28,3 +28,9 @@ Add future species as independent repositories and update the research page in a
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Field validation and website design
+
+Read the [four proposed field trials](https://oasisagritech.org/studies/validation/) for SalinityEye, BSF-Pulse, Wool Ridge and Drumline. The [portfolio plan](field-design/portfolio-plan.html) covers the next steps for all 14 instruments. Open the HTML file in a browser to read it.
+
+The [website presentation source](field-design/) contains the Cloudflare Worker, styles and validation page used on the catalog and research library.

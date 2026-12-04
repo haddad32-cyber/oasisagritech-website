@@ -1,0 +1,20 @@
+@media screen {
+  :root { --oa-field-line:#46405e; --oa-field-glow:#ffc779; }
+  .oa-head { background:linear-gradient(105deg,#1d1938f7,#100e24fa); border-bottom:1px solid #524463; box-shadow:0 4px 26px #0a09152b; }
+  .oa-head .oa-nav a { text-underline-offset:.35em; }
+  .oa-head a:focus-visible,.oa-subnav a:focus-visible { outline:2px solid #ffc779; outline-offset:2px; }
+  .oa-foot { background:linear-gradient(130deg,#1b1733,#100e24); }
+  @media(max-width:720px) {
+    header.oa-head { flex-wrap:wrap; height:auto; min-height:58px; padding-block:.55rem; gap:.35rem 1rem; position:relative; }
+    .oa-head .oa-nav { flex-wrap:wrap; max-width:100%; gap:.2rem .9rem; }
+    .oa-subnav,.oa-head ~ main .subnav { top:0; }
+    .oa-foot-in > div { min-width:0; overflow-wrap:anywhere; }
+    body:has(.oa-head) main { min-width:0; }
+    .sheet { min-width:0; max-width:100%; overflow-x:auto; }
+    .sheet .fields { grid-template-columns:minmax(0,1fr); }
+    .sheet .field { min-width:0; overflow-wrap:anywhere; }
+  }
+}
+@media screen and (max-width:720px) {
+  body:has(.oa-head) > p { overflow-wrap:anywhere; }
+}

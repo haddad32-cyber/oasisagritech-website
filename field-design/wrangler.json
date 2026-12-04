@@ -1,0 +1,80 @@
+{
+  "name": "oasis-field-design",
+  "main": "index.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "rules": [
+    {
+      "type": "Text",
+      "globs": [
+        "**/*.css",
+        "**/*.html"
+      ],
+      "fallthrough": true
+    }
+  ],
+  "services": [
+    {
+      "binding": "CATALOG",
+      "service": "oasis-agritech-project-catalog"
+    },
+    {
+      "binding": "STUDIES",
+      "service": "oasis-studies-library"
+    },
+    {
+      "binding": "DRUMLINE",
+      "service": "oasis-drumline"
+    }
+  ],
+  "routes": [
+    {
+      "pattern": "oasisagritech.org/assets/css/chrome.css",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "oasisagritech.org/studies/library.css",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "oasisagritech.org/products/drumline/lab/css/style.css",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "oasisagritech.org/studies/",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "oasisagritech.org/studies/validation/",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "oasisagritech.org/products/spectrafeed/kit/software/viewer.html",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "www.oasisagritech.org/assets/css/chrome.css",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "www.oasisagritech.org/studies/library.css",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "www.oasisagritech.org/products/drumline/lab/css/style.css",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "www.oasisagritech.org/studies/",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "www.oasisagritech.org/studies/validation/",
+      "zone_name": "oasisagritech.org"
+    },
+    {
+      "pattern": "www.oasisagritech.org/products/spectrafeed/kit/software/viewer.html",
+      "zone_name": "oasisagritech.org"
+    }
+  ]
+}

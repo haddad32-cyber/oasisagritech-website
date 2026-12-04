@@ -1,0 +1,5 @@
+@media screen{
+:root{--bg:#15122e;--panel:#211c40;--line:#49405d;--ink:#eee6d6;--muted:#c8bed5;--wood:#dbab72;--amber:#ffc477}
+body{font-family:"IBM Plex Sans","Segoe UI",sans-serif}
+header{background:linear-gradient(110deg,#211b3a,#100e24)}
+}

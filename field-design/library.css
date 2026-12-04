@@ -1,0 +1,22 @@
+@media screen {
+  html{color-scheme:dark}
+  body{background:#15122e;color:#eee6d6;font:1.05rem/1.62 "IBM Plex Sans","Segoe UI",sans-serif}
+  header,footer{background:#100e24;border-block:1px solid #49405d;color:#eee6d6}
+  header a:first-child{font-size:1.1rem;letter-spacing:-.035em;text-decoration:none}
+  header span,.label,small{color:#ffcb82}
+  .label,small{font-family:"IBM Plex Mono",Consolas,monospace;font-size:.84rem;letter-spacing:.035em}
+  h1,h2,h3{font-family:"IBM Plex Sans","Segoe UI",sans-serif;font-weight:700;letter-spacing:-.045em;text-wrap:balance}
+  main{padding-block:clamp(2rem,5vw,5rem)}
+  main>h1{max-width:18ch}
+  main>h2{padding-top:1rem;border-top:1px solid #49405d}
+  .hero{padding:clamp(1.5rem,5vw,4rem);border:1px solid #514264;border-inline-start:3px solid #f6a43a;border-radius:.55rem;background:radial-gradient(ellipse at 100% 0,#522644 0,transparent 54%),linear-gradient(145deg,#242044,#1a1636)}
+  .lead,.card p,main>p{color:#d1cadc}
+  a{color:#ffd090}
+  nav a,.button{border:1px solid #5a4e6d;background:#292243;color:#fff1db}
+  .card{background:#211c40;border:1px solid #49405d;color:#eee6d6}
+  .card:hover,.card:focus-visible,nav a:hover{border-color:#ffbd69;background:#302648}
+  a:focus-visible,button:focus-visible{outline:2px solid #ffca82;outline-offset:3px}
+  .card div{padding:1.35rem}
+  .card img{border-bottom:1px solid #49405d}
+  .back{color:#d1cadc}
+}
