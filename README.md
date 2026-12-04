@@ -13,7 +13,7 @@ Shared website section for independent research projects.
 
 - [Camel Curd Optics: measuring camel-milk curd response](https://github.com/oasisagritech/oasis-camel-curd-optics) ([product page](https://oasisagritech.org/products/camel-curd-optics/))
 
-- [SalinityEye: irrigation-water EC and temperature](https://github.com/oasisagritech/oasis-salinityeye) ([build options](https://oasisagritech.org/products/salinityeye/#build))
+- [SalinityEye: irrigation, drainage and paired soil-extract trials](https://github.com/oasisagritech/oasis-salinityeye) ([build options](https://oasisagritech.org/products/salinityeye/#build))
 
 - [AquaGreen: duckweed coverage and harvest-weight study](https://github.com/oasisagritech/oasis-aquagreen) ([project page](https://oasisagritech.org/products/aquagreen/))
 
@@ -22,6 +22,8 @@ Shared website section for independent research projects.
 - [BSF-Pulse: black soldier fly bin monitor](https://github.com/oasisagritech/oasis-bsf-pulse) ([single-bin lab and kit](https://oasisagritech.org/products/bsf-pulse/))
 
 - [SpectraFeed — Egyptian forage moisture study](https://github.com/oasisagritech/oasis-spectrafeed) ([spectrum viewer and build kit](https://oasisagritech.org/products/spectrafeed/))
+
+- [PyroEye: kiln temperature, batch mass and soil incorporation](https://github.com/oasisagritech/oasis-pyroeye) ([build kit](https://oasisagritech.org/products/pyroeye/))
 
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
