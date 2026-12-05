@@ -24,6 +24,10 @@ Shared website section for independent research projects.
 - [SpectraFeed — Egyptian forage moisture study](https://github.com/oasisagritech/oasis-spectrafeed) ([spectrum viewer and build kit](https://oasisagritech.org/products/spectrafeed/))
 
 - [PyroEye: kiln temperature, batch mass and soil incorporation](https://github.com/oasisagritech/oasis-pyroeye) ([build kit](https://oasisagritech.org/products/pyroeye/))
+- [oasis-discovery: kit export validator, merger and exploratory cross-kit scan](https://github.com/oasisagritech/oasis-discovery) (synthetic demo data only)
+- [FrassPulse: bin core temperature and ammonia logger](https://github.com/oasisagritech/oasis-frasspulse) (scaffold, nothing built)
+- [StemPulse: heated-probe sap flow logger](https://github.com/oasisagritech/oasis-stempulse) (scaffold, nothing built)
+- [MilkConduct: colostrum and milk conductivity and Brix logger](https://github.com/oasisagritech/oasis-milkconduct) (scaffold, nothing built)
 
 Add future species as independent repositories and update the research page in animal-monitoring/index.html.
 
