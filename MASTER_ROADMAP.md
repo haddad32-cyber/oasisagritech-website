@@ -12,10 +12,11 @@ Status as of 5 December 2026. Every kit is a research prototype: no field-valida
 
 | Tier | Meaning | Products | State |
 |---|---|---|---|
+| **0. Shared data layer** | Common export format, validator, merger and cautious cross-kit scan; flags exploratory signals only | [oasis-discovery](https://github.com/oasisagritech/oasis-discovery) | `v0.1.0` code, tested on synthetic data only; not yet released or archived |
 | **1. Priority archived releases** | Citable release with a Zenodo DOI, citation metadata and a bench or protocol plan | SalinityEye, PyroEye, BSF-Pulse, SpectraFeed | `v0.1.0` published 4 Dec 2026 |
 | **2. Proposed field trials (to confirm)** | A written trial protocol with decision criteria, waiting for a host farm or university | Wool Ridge, Drumline (plus the SalinityEye and BSF-Pulse trials in the validation page) | Protocols in `field-design/validation.html` |
 | **3. Bench or prospective studies (to confirm)** | Instrument built, accuracy not yet measured against an independent reference | HerdWatch, PivotEye, AquaGreen, RumenMic, Camel Curd Optics, Kid Call, Hatch listener, fish and poultry monitors | Archived `v0.1.x` releases |
-| **4. Concepts in discovery (to confirm)** | Idea only, needs a host, a reference measurement and a farm decision | Items listed under "new product concepts" on the Studies page | Not started |
+| **4. Concepts in discovery (to confirm)** | Idea only, needs a host, a reference measurement and a farm decision | FrassPulse, StemPulse, MilkConduct (repos created 5 Dec 2026, no build or data), plus items listed under "new product concepts" on the Studies page | Scaffolds only |
 
 Rule for moving up a tier: an independent reference measurement, a named host, and a decision the output would change.
 
